@@ -1,0 +1,2229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daily Tracker" />
+  <meta name="description" content="Personal daily goal tracker with offline local storage." />
+  <title>Daily Tracker</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEX////7/f3t9vXY6+q/392k0c2Bv7peradEoJkrlIscjIMWiH8TiH8Th34Sh34Rh34Rh30Shn0Rhn0OiH4PhXwQgnkIgXgFgHYQfnYQfHQPeHADf3UAe3EPdm4PdW4PdW3ik0Q7AAAB10lEQVR42oWT65KjIBCFW5E7SAQEFWd5/7echpituJOt4Ucqej7oQ9sHvn5ZcHuqff0PqPU49m3b9uNP/QDUuq/eudkY59f9q/4L1GNFdfE+RmtmF/d6B+ru3eJDWLRSpUTt3Fbfgbo7v4SH5JSMhHJVrH0R8NJ9kBSuNbIcXwT0+t4/gmiCkILTEYAqJLqPDqxuaTpTIYRcisKjpoSGjyeABZYgATh6XGZrtD/5AKzoXgT6Ad5QYOGBm3DpIhiFQSbbjkDg8KZwGFT4q48wTcBO3VxAq6ALxaLazE3PEk0yDsT7VqMD0RDckPBuXidNYGBFDINIZu3AZqIaQWQ6qdR1hPubcgfwnkRlhTpN+gPAF9KICfXsbZJYIl/A7iyapGfbPA5Ai7carzXqaLpJvGZ/7scPQGyzmicEzfOa2Ki51aDojCCXjNetlVjhalRvBIOBn0kyge3QJ7aKZuvWen3u6CyeCWw+zxxTyXxEu3F5faxuc23+CRNKSd7+iXwNxHNgNmdjYkOblbH9UtUKvI8cEkuRjDSVUNEGaj1uQ7s5p9PppRBCl2xn1Ot97HGsrfapFNyN0dh+BufYfIuNacnZjvopehi8FRdm7y2f8DO79/TCb/H/BqWkTWYNJMS7AAAAAElFTkSuQmCC" />
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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" />
+  <link rel="manifest" id="app-manifest" />
+  <style>
+    :root {
+      --bg: #f4f6f4;
+      --surface: #ffffff;
+      --surface-muted: #edf1ee;
+      --text: #141c19;
+      --text-muted: #5a6a64;
+      --text-subtle: #7e8e88;
+      --border: #dfe6e2;
+      --primary: #0f766e;
+      --primary-hover: #0d625c;
+      --primary-soft: #e6f5f3;
+      --primary-text: #0f766e;
+      --water: #0284c7;
+      --water-soft: #e0f2fe;
+      --weights: #b45309;
+      --weights-soft: #fef3c7;
+      --bedtime: #4338ca;
+      --bedtime-soft: #e0e7ff;
+      --morning: #c2410c;
+      --morning-soft: #ffedd5;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --success: #059669;
+      --shadow-sm: 0 1px 2px rgba(20, 28, 25, 0.04);
+      --shadow-md: 0 8px 24px rgba(20, 28, 25, 0.08);
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f1513;
+      --surface: #17211e;
+      --surface-muted: #202d29;
+      --text: #eef4f1;
+      --text-muted: #9eb1aa;
+      --text-subtle: #738780;
+      --border: #283833;
+      --primary: #14b8a6;
+      --primary-hover: #2dd4bf;
+      --primary-soft: rgba(20, 184, 166, 0.16);
+      --primary-text: #5eead4;
+      --water: #38bdf8;
+      --water-soft: rgba(56, 189, 248, 0.16);
+      --weights: #fbbf24;
+      --weights-soft: rgba(251, 191, 36, 0.16);
+      --bedtime: #818cf8;
+      --bedtime-soft: rgba(129, 140, 248, 0.18);
+      --morning: #fb923c;
+      --morning-soft: rgba(251, 146, 60, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --success: #34d399;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    button {
+      touch-action: manipulation;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .app-shell {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .topbar.scrolled {
+      border-bottom-color: var(--border);
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+      transition: background 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-muted);
+    }
+
+    /* Storage warning banner */
+    .storage-banner {
+      margin: 8px 16px 0;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--weights-soft);
+      color: var(--weights);
+      font-size: 13px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .storage-banner.show {
+      display: block;
+    }
+
+    /* Main content area */
+    .view {
+      padding: 10px 16px 16px;
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    /* Date Navigator */
+    .date-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .date-center {
+      flex: 1;
+      text-align: center;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+    }
+
+    .date-label {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .date-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .today-jump {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-text);
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    /* Summary Card (Ring + Weekly Weights) */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .summary-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      flex-shrink: 0;
+    }
+
+    .ring-svg {
+      width: 92px;
+      height: 92px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--surface-muted);
+      stroke-width: 9;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .ring-count {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .ring-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .summary-stats {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .summary-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+
+    .summary-note {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .stat-pill.streak {
+      background: var(--weights-soft);
+      color: var(--weights);
+    }
+
+    .stat-pill.done {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    /* Weekly Weights Strip */
+    .week-strip {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .week-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .week-strip-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .week-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--weights-soft);
+      color: var(--weights);
+    }
+
+    .week-badge.met {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .week-days {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .week-day-btn {
+      min-height: 46px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 4px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .week-day-btn:active {
+      transform: scale(0.95);
+    }
+
+    .week-day-btn.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+
+    .week-day-btn.done {
+      background: var(--weights-soft);
+      border-color: var(--weights);
+      color: var(--weights);
+    }
+
+    .week-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    .week-day-btn.done .week-dot {
+      background: var(--weights);
+    }
+
+    /* Group sections */
+    .group {
+      margin-bottom: 18px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4px 8px;
+    }
+
+    .group-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 0;
+    }
+
+    .group-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
+    .goal-list {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .goal-row {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    .goal-row:last-child {
+      border-bottom: none;
+    }
+
+    .goal-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+    }
+
+    .goal-btn:active {
+      background: var(--surface-muted);
+    }
+
+    .goal-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: transparent;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .goal-row.checked .goal-check {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .goal-row.checked.kind-water .goal-check {
+      background: var(--water);
+      border-color: var(--water);
+    }
+
+    .goal-row.checked.kind-weights .goal-check {
+      background: var(--weights);
+      border-color: var(--weights);
+    }
+
+    .goal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+
+    .goal-icon.morning { background: var(--morning-soft); color: var(--morning); }
+    .goal-icon.fitness { background: var(--primary-soft); color: var(--primary-text); }
+    .goal-icon.weights { background: var(--weights-soft); color: var(--weights); }
+    .goal-icon.supp { background: var(--primary-soft); color: var(--primary-text); }
+    .goal-icon.water { background: var(--water-soft); color: var(--water); }
+    .goal-icon.bedtime { background: var(--bedtime-soft); color: var(--bedtime); }
+
+    .goal-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .goal-name {
+      font-size: 15px;
+      font-weight: 600;
+      display: block;
+      transition: color 0.15s ease;
+    }
+
+    .goal-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: block;
+      margin-top: 1px;
+    }
+
+    .goal-row.checked .goal-name {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+    }
+
+    .goal-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .goal-row.checked .goal-tag {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .goal-row.checked.kind-weights .goal-tag {
+      background: var(--weights-soft);
+      color: var(--weights);
+    }
+
+    /* Inline Water Counter */
+    .water-panel {
+      padding: 0 14px 12px 54px;
+    }
+
+    .water-bar-track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .water-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--water);
+      transition: width 0.25s ease;
+    }
+
+    .water-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .water-readout {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--water);
+      white-space: nowrap;
+    }
+
+    .water-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .mini-btn:active {
+      transform: scale(0.95);
+    }
+
+    .mini-btn.primary {
+      background: var(--water-soft);
+      border-color: transparent;
+      color: var(--water);
+    }
+
+    /* Progress View */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .metric-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .metric-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 3px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 14px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-muted);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .seg-btn {
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Mini Bar Chart */
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 86px;
+      padding-top: 8px;
+    }
+
+    .bar-col {
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .bar-fill {
+      width: 100%;
+      border-radius: 4px 4px 2px 2px;
+      background: var(--primary);
+      min-height: 3px;
+      opacity: 0.85;
+      transition: height 0.25s ease;
+    }
+
+    .bar-fill.empty {
+      background: var(--surface-muted);
+      opacity: 1;
+    }
+
+    .bar-fill.perfect {
+      background: var(--success);
+      opacity: 1;
+    }
+
+    .bar-lbl {
+      font-size: 10px;
+      color: var(--text-subtle);
+      font-weight: 600;
+    }
+
+    /* Heatmap Matrix */
+    .matrix-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -4px;
+      padding: 0 4px 4px;
+    }
+
+    .matrix-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      min-width: max-content;
+      width: 100%;
+    }
+
+    .matrix-row:last-child {
+      border-bottom: none;
+    }
+
+    .matrix-goal {
+      width: 122px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .matrix-cells {
+      flex: 1;
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .matrix-cells.days-7 {
+      grid-template-columns: repeat(7, minmax(22px, 1fr));
+    }
+
+    .matrix-cells.days-30 {
+      grid-template-columns: repeat(30, minmax(12px, 1fr));
+      gap: 2px;
+    }
+
+    .matrix-cell {
+      aspect-ratio: 1;
+      min-height: 12px;
+      border-radius: 4px;
+      background: var(--surface-muted);
+      border: 1px solid transparent;
+      padding: 0;
+    }
+
+    .matrix-cells.days-30 .matrix-cell {
+      border-radius: 2px;
+    }
+
+    .matrix-cell.done {
+      background: var(--primary);
+    }
+
+    .matrix-cell.done.kind-water {
+      background: var(--water);
+    }
+
+    .matrix-cell.done.kind-weights {
+      background: var(--weights);
+    }
+
+    .matrix-cell.today {
+      outline: 1.5px solid var(--text);
+      outline-offset: -1px;
+    }
+
+    .matrix-pct {
+      width: 34px;
+      text-align: right;
+      flex-shrink: 0;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .matrix-header-days {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 6px;
+      min-width: max-content;
+      width: 100%;
+    }
+
+    .matrix-day-lbl {
+      text-align: center;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-subtle);
+    }
+
+    /* Backup Quick Card */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn.danger {
+      background: var(--danger-soft);
+      border-color: transparent;
+      color: var(--danger);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 30;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 92%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(10, 16, 14, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px 12px calc(12px + env(safe-area-inset-bottom));
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .textarea {
+      min-height: 88px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 16px 0;
+    }
+
+    .helper-text {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 6px 0 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(16px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: calc(100vw - 32px);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 430px) {
+      .matrix-goal {
+        width: 96px;
+        font-size: 11px;
+      }
+      .matrix-cells.days-7 {
+        grid-template-columns: repeat(7, minmax(18px, 1fr));
+        gap: 3px;
+      }
+      .matrix-pct {
+        width: 30px;
+      }
+    }
+
+    @media (min-width: 560px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+      .app-shell {
+        padding-top: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h1 class="brand-title">Daily Tracker</h1>
+        </div>
+        <button class="icon-btn" id="open-settings-btn" type="button" aria-label="Settings and Backup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="storage-banner" id="storage-banner" role="alert">
+      Local storage is unavailable in this browser mode (e.g., strict private browsing). Changes will only last until you close this tab.
+    </div>
+
+    <!-- TODAY VIEW -->
+    <main class="view active" id="view-today">
+      <div class="date-nav" aria-label="Date navigation">
+        <button class="icon-btn" id="prev-day-btn" type="button" aria-label="Previous day">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+        <div class="date-center">
+          <div class="date-label" id="date-label">Today</div>
+          <div class="date-sub">
+            <span id="date-sub-text"></span>
+            <button class="today-jump" id="jump-today-btn" type="button" style="display:none;">Go to Today</button>
+          </div>
+        </div>
+        <button class="icon-btn" id="next-day-btn" type="button" aria-label="Next day">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+        </button>
+      </div>
+
+      <section class="summary-card" aria-label="Daily progress summary">
+        <div class="summary-top">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 100 100">
+              <circle class="ring-track" cx="50" cy="50" r="41"></circle>
+              <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="41" stroke-dasharray="257.61" stroke-dashoffset="257.61"></circle>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-count" id="ring-count">0/9</span>
+              <span class="ring-label">Daily</span>
+            </div>
+          </div>
+          <div class="summary-stats">
+            <h2 class="summary-heading" id="summary-heading">Let's get started</h2>
+            <p class="summary-note" id="summary-note">9 daily habits plus 3x/week weights.</p>
+            <div class="pill-row">
+              <span class="stat-pill streak" id="streak-pill">0d streak</span>
+              <span class="stat-pill" id="weights-pill">Weights 0/3</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="week-strip">
+          <div class="week-strip-head">
+            <div class="week-strip-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10"></path>
+              </svg>
+              <span id="week-range-label">This Week (Mon–Sun)</span>
+            </div>
+            <span class="week-badge" id="week-badge">0 / 3</span>
+          </div>
+          <div class="week-days" id="week-days"></div>
+        </div>
+      </section>
+
+      <div id="goals-container"></div>
+    </main>
+
+    <!-- PROGRESS VIEW -->
+    <main class="view" id="view-progress">
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Current Streak</div>
+          <div class="metric-val" id="metric-streak">0 days</div>
+          <div class="metric-sub" id="metric-best">Best: 0 days</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">7-Day Average</div>
+          <div class="metric-val" id="metric-7d">0%</div>
+          <div class="metric-sub">Daily habits (9/day)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Weights This Week</div>
+          <div class="metric-val" id="metric-weights-wk">0 / 3</div>
+          <div class="metric-sub" id="metric-weights-streak">0 wk streak</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">30-Day Average</div>
+          <div class="metric-val" id="metric-30d">0%</div>
+          <div class="metric-sub" id="metric-perfect-days">0 perfect days</div>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Daily Completion</h2>
+          <div class="segmented" role="tablist" aria-label="Time range">
+            <button class="seg-btn active" id="range-7-btn" type="button" data-range="7">7 Days</button>
+            <button class="seg-btn" id="range-30-btn" type="button" data-range="30">30 Days</button>
+          </div>
+        </div>
+        <div class="bar-chart" id="bar-chart" aria-label="Daily completion bar chart"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title" id="matrix-title">7-Day Habit Matrix</h2>
+          <span class="helper-text" style="margin:0;">Tap a day square to edit</span>
+        </div>
+        <div class="matrix-scroll" id="matrix-container"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">Backup &amp; Portability</h2>
+        </div>
+        <p class="helper-text" style="margin-top:0;">
+          Your check-offs are saved only on this phone/browser. Export a JSON backup anytime to move devices or keep a copy.
+        </p>
+        <div class="btn-row">
+          <button class="btn primary" id="quick-export-btn" type="button">Download Backup</button>
+          <button class="btn" id="quick-import-btn" type="button">Open Import</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" id="nav-today" type="button" aria-current="page">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+        Today
+      </button>
+      <button class="nav-btn" id="nav-progress" type="button">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"></line>
+          <line x1="12" y1="20" x2="12" y2="4"></line>
+          <line x1="6" y1="20" x2="6" y2="14"></line>
+        </svg>
+        Progress
+      </button>
+    </div>
+  </nav>
+
+  <!-- SETTINGS & BACKUP MODAL -->
+  <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="settings-title">Settings &amp; Data</h2>
+        <button class="icon-btn" id="close-settings-btn" type="button" aria-label="Close settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="field">
+        <label for="theme-select">Appearance</label>
+        <select class="select" id="theme-select">
+          <option value="auto">Match phone setting</option>
+          <option value="light">Light mode</option>
+          <option value="dark">Dark mode</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Water Goal Settings</label>
+        <div class="field-grid">
+          <input class="input" id="water-goal-input" type="number" min="1" max="500" step="1" aria-label="Daily water target" />
+          <input class="input" id="water-step-input" type="number" min="1" max="100" step="1" aria-label="Quick add step" />
+          <select class="select" id="water-unit-select" aria-label="Water unit">
+            <option value="oz">oz</option>
+            <option value="cups">cups</option>
+            <option value="mL">mL</option>
+          </select>
+        </div>
+        <div class="helper-text">Target / quick-add step / unit (e.g., 64 / 8 / oz or 8 / 1 / cups).</div>
+      </div>
+
+      <div class="field">
+        <label for="weights-goal-input">Weekly Weights Target (days / week)</label>
+        <input class="input" id="weights-goal-input" type="number" min="1" max="7" step="1" />
+      </div>
+
+      <button class="btn primary" id="save-settings-btn" type="button" style="width:100%;">Save Settings</button>
+
+      <div class="divider"></div>
+
+      <div class="field">
+        <label>Export Backup (JSON)</label>
+        <div class="btn-row">
+          <button class="btn" id="export-download-btn" type="button">Download .json</button>
+          <button class="btn" id="export-copy-btn" type="button">Copy JSON</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="import-textarea">Import Backup (JSON)</label>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="btn" id="import-file-btn" type="button">Choose .json file</button>
+          <input id="import-file-input" type="file" accept=".json,application/json" style="display:none;" />
+        </div>
+        <textarea class="textarea" id="import-textarea" placeholder="Or paste exported JSON backup here..."></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button class="btn primary" id="import-apply-btn" type="button">Restore Backup</button>
+        </div>
+        <div class="helper-text">Restoring replaces current saved data with the backup contents.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field" style="margin-bottom:0;">
+        <label>Reset Data</label>
+        <button class="btn danger" id="reset-all-btn" type="button" style="width:100%;">Clear All Saved Progress</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "daily_tracker_v1_data";
+      const touchIconEl = document.querySelector('link[rel="apple-touch-icon"]');
+      const ICON_180 = touchIconEl ? touchIconEl.getAttribute("href") : "";
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 41; // 257.61
+
+      // Attach inline Web App Manifest for Android Chrome polish
+      try {
+        const manifestObj = {
+          name: "Daily Tracker",
+          short_name: "Daily Tracker",
+          start_url: "./",
+          display: "standalone",
+          background_color: "#f4f6f4",
+          theme_color: "#0f766e",
+          icons: [
+            { src: ICON_180, sizes: "180x180", type: "image/png" }
+          ]
+        };
+        const manifestUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
+        const manifestLink = document.getElementById("app-manifest");
+        if (manifestLink) manifestLink.setAttribute("href", manifestUrl);
+      } catch (_) {}
+
+      const ICONS = {
+        sun: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>',
+        walk: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="1.5"></circle><path d="M10 10l3-2 2 4 3 1M12 12l-2 5-3 3M13 13l1 5 2 3"></path></svg>',
+        dumbbell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M7 7v10M17 7v10"></path></svg>',
+        pill: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"></path><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"></line></svg>',
+        leaf: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>',
+        spark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"></path></svg>',
+        macro: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10H12V2z"></path><path d="M12 2a10 10 0 0 1 10 10"></path></svg>',
+        drop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
+        tooth: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c-2.5 0-4 2-4 5 0 2.7 1.2 4.4 2 7 .5 1.7 1 5 2.5 5s1.8-3 2.5-5c.4-1.2 1.1-2 2-2s1.6.8 2 2c.7 2 1 5 2.5 5s2-3.3 2.5-5c.8-2.6 2-4.3 2-7 0-3-1.5-5-4-5-1.6 0-2.8.9-5 .9S8.6 4 7 4Z"></path></svg>',
+        moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+      };
+
+      const GROUPS = [
+        { id: "morning", label: "Morning" },
+        { id: "fitness", label: "Daytime & Fitness" },
+        { id: "nutrition", label: "Supplements & Nutrition" },
+        { id: "bedtime", label: "Bedtime" }
+      ];
+
+      const GOALS = [
+        { id: "wash_face_am", label: "Wash face in morning", shortLabel: "Wash face AM", group: "morning", icon: "sun", iconClass: "morning", kind: "daily" },
+        { id: "walk", label: "Walk every day", shortLabel: "Walk", group: "fitness", icon: "walk", iconClass: "fitness", kind: "daily" },
+        { id: "weights", label: "Weights 3 times/week", shortLabel: "Weights", group: "fitness", icon: "dumbbell", iconClass: "weights", kind: "weights", sub: "Counts toward your weekly target" },
+        { id: "creatine", label: "Creatine", shortLabel: "Creatine", group: "nutrition", icon: "pill", iconClass: "supp", kind: "daily" },
+        { id: "fiber", label: "Fiber", shortLabel: "Fiber", group: "nutrition", icon: "leaf", iconClass: "supp", kind: "daily" },
+        { id: "magnesium", label: "Magnesium", shortLabel: "Magnesium", group: "nutrition", icon: "spark", iconClass: "supp", kind: "daily" },
+        { id: "macros", label: "Macros", shortLabel: "Macros", group: "nutrition", icon: "macro", iconClass: "supp", kind: "daily" },
+        { id: "water", label: "Water goal", shortLabel: "Water", group: "nutrition", icon: "drop", iconClass: "water", kind: "water" },
+        { id: "brush_floss", label: "Brush and floss at bedtime", shortLabel: "Brush & floss", group: "bedtime", icon: "tooth", iconClass: "bedtime", kind: "daily" },
+        { id: "face_routine_pm", label: "Face routine at night", shortLabel: "Face routine PM", group: "bedtime", icon: "moon", iconClass: "bedtime", kind: "daily" }
+      ];
+
+      const DAILY_GOAL_IDS = GOALS.filter(g => g.kind !== "weights").map(g => g.id);
+
+      function defaultSettings() {
+        return {
+          waterGoal: 64,
+          waterStep: 8,
+          waterUnit: "oz",
+          weeklyWeightsGoal: 3,
+          theme: "auto"
+        };
+      }
+
+      function defaultState() {
+        return {
+          version: 1,
+          settings: defaultSettings(),
+          days: {}
+        };
+      }
+
+      // Safe localStorage helpers
+      let storageAvailable = true;
+
+      function checkStorage() {
+        try {
+          const testKey = "__dt_test__";
+          window.localStorage.setItem(testKey, "1");
+          window.localStorage.removeItem(testKey);
+          return true;
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function sanitizeState(raw) {
+        const clean = defaultState();
+        if (!raw || typeof raw !== "object") return clean;
+
+        if (raw.settings && typeof raw.settings === "object") {
+          const s = raw.settings;
+          const wg = Number(s.waterGoal);
+          const ws = Number(s.waterStep);
+          const ww = Number(s.weeklyWeightsGoal);
+          clean.settings.waterGoal = Number.isFinite(wg) && wg >= 1 && wg <= 500 ? Math.round(wg) : 64;
+          clean.settings.waterStep = Number.isFinite(ws) && ws >= 1 && ws <= 100 ? Math.round(ws) : 8;
+          clean.settings.waterUnit = ["oz", "cups", "mL"].includes(s.waterUnit) ? s.waterUnit : "oz";
+          clean.settings.weeklyWeightsGoal = Number.isFinite(ww) && ww >= 1 && ww <= 7 ? Math.round(ww) : 3;
+          clean.settings.theme = ["auto", "light", "dark"].includes(s.theme) ? s.theme : "auto";
+        }
+
+        if (raw.days && typeof raw.days === "object") {
+          Object.keys(raw.days).forEach(key => {
+            if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
+            const entry = raw.days[key];
+            if (!entry || typeof entry !== "object") return;
+            const checks = {};
+            GOALS.forEach(g => {
+              checks[g.id] = Boolean(entry.checks && entry.checks[g.id]);
+            });
+            const wAmt = Number(entry.waterAmount);
+            clean.days[key] = {
+              checks,
+              waterAmount: Number.isFinite(wAmt) && wAmt >= 0 ? Math.min(2000, Math.round(wAmt)) : 0
+            };
+          });
+        }
+        return clean;
+      }
+
+      function loadState() {
+        storageAvailable = checkStorage();
+        if (!storageAvailable) {
+          document.getElementById("storage-banner").classList.add("show");
+          return defaultState();
+        }
+        try {
+          const str = window.localStorage.getItem(STORAGE_KEY);
+          if (!str) return defaultState();
+          return sanitizeState(JSON.parse(str));
+        } catch (_) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        if (!storageAvailable) return;
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {
+          storageAvailable = false;
+          document.getElementById("storage-banner").classList.add("show");
+        }
+      }
+
+      // Local-timezone safe date helpers (uses noon to avoid DST shifts)
+      function toDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, "0");
+        const d = String(date.getDate()).padStart(2, "0");
+        return `${y}-${m}-${d}`;
+      }
+
+      function parseDateKey(key) {
+        const parts = key.split("-").map(Number);
+        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+      }
+
+      function addDays(key, delta) {
+        const d = parseDateKey(key);
+        d.setDate(d.getDate() + delta);
+        return toDateKey(d);
+      }
+
+      function getTodayKey() {
+        return toDateKey(new Date());
+      }
+
+      function getWeekKeys(anchorKey) {
+        const d = parseDateKey(anchorKey);
+        const dow = d.getDay(); // 0=Sun..6=Sat
+        const diffToMon = dow === 0 ? -6 : 1 - dow;
+        const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon, 12, 0, 0, 0);
+        const keys = [];
+        for (let i = 0; i < 7; i++) {
+          const cur = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i, 12, 0, 0, 0);
+          keys.push(toDateKey(cur));
+        }
+        return keys;
+      }
+
+      function formatFriendlyDate(key) {
+        const today = getTodayKey();
+        const d = parseDateKey(key);
+        const longFmt = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        if (key === today) return { title: "Today", sub: longFmt, isToday: true };
+        if (key === addDays(today, -1)) return { title: "Yesterday", sub: longFmt, isToday: false };
+        if (key === addDays(today, 1)) return { title: "Tomorrow", sub: longFmt, isToday: false };
+        return {
+          title: d.toLocaleDateString(undefined, { weekday: "long" }),
+          sub: d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
+          isToday: false
+        };
+      }
+
+      function formatShortRange(weekKeys) {
+        const s = parseDateKey(weekKeys[0]);
+        const e = parseDateKey(weekKeys[6]);
+        const sStr = s.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        const eStr = e.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+        return `${sStr} – ${eStr}`;
+      }
+
+      function getDayData(key) {
+        const existing = state.days[key];
+        if (existing) return existing;
+        const checks = {};
+        GOALS.forEach(g => { checks[g.id] = false; });
+        return { checks, waterAmount: 0 };
+      }
+
+      function ensureDayData(key) {
+        if (!state.days[key]) {
+          state.days[key] = getDayData(key);
+        }
+        return state.days[key];
+      }
+
+      function isDayComplete(key) {
+        const d = state.days[key];
+        if (!d) return false;
+        return DAILY_GOAL_IDS.every(id => Boolean(d.checks[id]));
+      }
+
+      function countDailyDone(key) {
+        const d = state.days[key];
+        if (!d) return 0;
+        return DAILY_GOAL_IDS.reduce((sum, id) => sum + (d.checks[id] ? 1 : 0), 0);
+      }
+
+      function countWeekWeights(anchorKey) {
+        return getWeekKeys(anchorKey).reduce((sum, k) => {
+          return sum + (state.days[k] && state.days[k].checks.weights ? 1 : 0);
+        }, 0);
+      }
+
+      function computeStreaks() {
+        const today = getTodayKey();
+        let current = 0;
+        let cursor = isDayComplete(today) ? today : addDays(today, -1);
+        for (let i = 0; i < 3650; i++) {
+          if (isDayComplete(cursor)) {
+            current++;
+            cursor = addDays(cursor, -1);
+          } else {
+            break;
+          }
+        }
+
+        // Best daily streak across recorded dates
+        const keys = Object.keys(state.days).filter(k => isDayComplete(k)).sort();
+        let best = 0;
+        let run = 0;
+        let prev = null;
+        keys.forEach(k => {
+          if (prev && addDays(prev, 1) === k) {
+            run++;
+          } else {
+            run = 1;
+          }
+          if (run > best) best = run;
+          prev = k;
+        });
+        if (current > best) best = current;
+
+        // Weekly weights streak (Mon-Sun)
+        const target = state.settings.weeklyWeightsGoal;
+        let wStreak = 0;
+        let anchor = countWeekWeights(today) >= target ? today : addDays(today, -7);
+        for (let i = 0; i < 520; i++) {
+          if (countWeekWeights(anchor) >= target) {
+            wStreak++;
+            anchor = addDays(anchor, -7);
+          } else {
+            break;
+          }
+        }
+
+        return { current, best, wStreak };
+      }
+
+      // App state
+      let state = loadState();
+      let lastKnownToday = getTodayKey();
+      let selectedDate = lastKnownToday;
+      let activeView = "today";
+      let matrixRange = 7;
+      let toastTimer = null;
+      let resetArmed = false;
+      let resetTimer = null;
+
+      // Theme application
+      const darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function applyTheme() {
+        const pref = state.settings.theme || "auto";
+        const useDark = pref === "dark" || (pref === "auto" && darkMQ && darkMQ.matches);
+        document.documentElement.setAttribute("data-theme", useDark ? "dark" : "light");
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) metaTheme.setAttribute("content", useDark ? "#0f1513" : "#0f766e");
+      }
+      if (darkMQ && darkMQ.addEventListener) {
+        darkMQ.addEventListener("change", () => {
+          if (state.settings.theme === "auto") applyTheme();
+        });
+      }
+
+      // Toast
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+      }
+
+      // Toggle goal
+      function toggleGoal(dateKey, goalId) {
+        const prevComplete = isDayComplete(dateKey);
+        const prevWeights = countWeekWeights(dateKey);
+        const day = ensureDayData(dateKey);
+        const nextVal = !day.checks[goalId];
+        day.checks[goalId] = nextVal;
+
+        // Keep water counter gently synced on direct checkbox tap
+        if (goalId === "water" && nextVal && day.waterAmount < state.settings.waterGoal) {
+          day.waterAmount = state.settings.waterGoal;
+        }
+
+        saveState();
+        renderAll();
+
+        if (!prevComplete && isDayComplete(dateKey)) {
+          showToast("All 9 daily goals complete!");
+        } else if (goalId === "weights" && nextVal && prevWeights < state.settings.weeklyWeightsGoal && countWeekWeights(dateKey) >= state.settings.weeklyWeightsGoal) {
+          showToast(`Weekly weights target met (${state.settings.weeklyWeightsGoal}/${state.settings.weeklyWeightsGoal})!`);
+        }
+      }
+
+      function adjustWater(dateKey, delta) {
+        const prevComplete = isDayComplete(dateKey);
+        const day = ensureDayData(dateKey);
+        const maxWater = Math.max(state.settings.waterGoal * 3, 250);
+        if (delta === 0) {
+          day.waterAmount = 0;
+          day.checks.water = false;
+        } else {
+          day.waterAmount = Math.max(0, Math.min(maxWater, day.waterAmount + delta));
+          day.checks.water = day.waterAmount >= state.settings.waterGoal;
+        }
+        saveState();
+        renderAll();
+        if (!prevComplete && isDayComplete(dateKey)) {
+          showToast("All 9 daily goals complete!");
+        }
+      }
+
+      // Render Today View
+      function renderToday() {
+        const f = formatFriendlyDate(selectedDate);
+        document.getElementById("date-label").textContent = f.title;
+        document.getElementById("date-sub-text").textContent = f.sub;
+        document.getElementById("jump-today-btn").style.display = f.isToday ? "none" : "inline-block";
+
+        const dailyDone = countDailyDone(selectedDate);
+        const dailyTotal = DAILY_GOAL_IDS.length;
+        const pct = dailyTotal ? dailyDone / dailyTotal : 0;
+        const ringFill = document.getElementById("ring-fill");
+        ringFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+        ringFill.style.stroke = pct >= 1 ? "var(--success)" : "var(--primary)";
+        document.getElementById("ring-count").textContent = `${dailyDone}/${dailyTotal}`;
+
+        const heading = document.getElementById("summary-heading");
+        const note = document.getElementById("summary-note");
+        if (dailyDone === 0) {
+          heading.textContent = f.isToday ? "Ready for today" : "No check-offs yet";
+          note.textContent = `${dailyTotal} daily habits plus ${state.settings.weeklyWeightsGoal}x/week weights.`;
+        } else if (dailyDone < dailyTotal) {
+          heading.textContent = `${dailyTotal - dailyDone} left to go`;
+          note.textContent = `${Math.round(pct * 100)}% of daily habits checked off.`;
+        } else {
+          heading.textContent = "Daily goals complete!";
+          note.textContent = "Every daily habit is checked off.";
+        }
+
+        const streaks = computeStreaks();
+        const streakPill = document.getElementById("streak-pill");
+        streakPill.textContent = `${streaks.current}d streak`;
+
+        const weekKeys = getWeekKeys(selectedDate);
+        const wkWeights = countWeekWeights(selectedDate);
+        const wTarget = state.settings.weeklyWeightsGoal;
+        const weightsPill = document.getElementById("weights-pill");
+        weightsPill.textContent = `Weights ${wkWeights}/${wTarget}`;
+        weightsPill.classList.toggle("done", wkWeights >= wTarget);
+
+        const isThisWeek = weekKeys.includes(getTodayKey());
+        document.getElementById("week-range-label").textContent = isThisWeek
+          ? `This Week (${formatShortRange(weekKeys)})`
+          : `Week of ${formatShortRange(weekKeys)}`;
+
+        const weekBadge = document.getElementById("week-badge");
+        weekBadge.textContent = `${wkWeights} / ${wTarget}${wkWeights >= wTarget ? " done" : ""}`;
+        weekBadge.classList.toggle("met", wkWeights >= wTarget);
+
+        // Weekly Mon-Sun weights buttons
+        const weekDaysEl = document.getElementById("week-days");
+        const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
+        weekDaysEl.innerHTML = "";
+        weekKeys.forEach((k, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "week-day-btn";
+          const checked = Boolean(state.days[k] && state.days[k].checks.weights);
+          if (checked) btn.classList.add("done");
+          if (k === selectedDate) btn.classList.add("selected");
+          btn.setAttribute("aria-label", `Toggle weights for ${k}`);
+          btn.innerHTML = `<span>${dayNames[idx]}</span><span class="week-dot"></span>`;
+          btn.addEventListener("click", () => toggleGoal(k, "weights"));
+          weekDaysEl.appendChild(btn);
+        });
+
+        // Grouped goals list
+        const day = getDayData(selectedDate);
+        const container = document.getElementById("goals-container");
+        container.innerHTML = "";
+
+        GROUPS.forEach(group => {
+          const items = GOALS.filter(g => g.group === group.id);
+          const groupDone = items.filter(g => day.checks[g.id]).length;
+
+          const section = document.createElement("section");
+          section.className = "group";
+          section.innerHTML = `
+            <div class="group-header">
+              <h3 class="group-title">${group.label}</h3>
+              <span class="group-count">${groupDone} / ${items.length}</span>
+            </div>
+          `;
+
+          const list = document.createElement("div");
+          list.className = "goal-list";
+
+          items.forEach(g => {
+            const checked = Boolean(day.checks[g.id]);
+            const row = document.createElement("div");
+            row.className = `goal-row kind-${g.kind}${checked ? " checked" : ""}`;
+
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "goal-btn";
+            btn.setAttribute("aria-pressed", String(checked));
+
+            let subText = g.sub || "";
+            let tagHtml = "";
+            if (g.kind === "water") {
+              subText = `${day.waterAmount} / ${state.settings.waterGoal} ${state.settings.waterUnit}`;
+            } else if (g.kind === "weights") {
+              tagHtml = `<span class="goal-tag">${wkWeights}/${wTarget} wk</span>`;
+            }
+
+            btn.innerHTML = `
+              <span class="goal-check" aria-hidden="true">${ICONS.check}</span>
+              <span class="goal-icon ${g.iconClass}" aria-hidden="true">${ICONS[g.icon]}</span>
+              <span class="goal-text">
+                <span class="goal-name">${g.label}</span>
+                ${subText ? `<span class="goal-sub">${subText}</span>` : ""}
+              </span>
+              ${tagHtml}
+            `;
+            btn.addEventListener("click", () => toggleGoal(selectedDate, g.id));
+            row.appendChild(btn);
+
+            if (g.kind === "water") {
+              const wPct = Math.min(100, Math.round((day.waterAmount / state.settings.waterGoal) * 100));
+              const step = state.settings.waterStep;
+              const unit = state.settings.waterUnit;
+              const panel = document.createElement("div");
+              panel.className = "water-panel";
+              panel.innerHTML = `
+                <div class="water-bar-track"><div class="water-bar-fill" style="width:${wPct}%"></div></div>
+                <div class="water-controls">
+                  <span class="water-readout">${wPct}%</span>
+                  <div class="water-btns">
+                    <button type="button" class="mini-btn" data-wdelta="${-step}" aria-label="Subtract ${step} ${unit}">−${step}</button>
+                    <button type="button" class="mini-btn primary" data-wdelta="${step}" aria-label="Add ${step} ${unit}">+${step} ${unit}</button>
+                    ${step === 8 && unit === "oz" ? `<button type="button" class="mini-btn primary" data-wdelta="16" aria-label="Add 16 oz">+16</button>` : ""}
+                    ${day.waterAmount > 0 ? `<button type="button" class="mini-btn" data-wdelta="0" aria-label="Reset water">Reset</button>` : ""}
+                  </div>
+                </div>
+              `;
+              panel.querySelectorAll("button[data-wdelta]").forEach(wb => {
+                wb.addEventListener("click", () => adjustWater(selectedDate, Number(wb.getAttribute("data-wdelta"))));
+              });
+              row.appendChild(panel);
+            }
+
+            list.appendChild(row);
+          });
+
+          section.appendChild(list);
+          container.appendChild(section);
+        });
+      }
+
+      // Render Progress View
+      function renderProgress() {
+        const today = getTodayKey();
+        const streaks = computeStreaks();
+
+        const getAvgPct = (daysCount) => {
+          let totalDone = 0;
+          let perfect = 0;
+          for (let i = 0; i < daysCount; i++) {
+            const k = addDays(today, -i);
+            const c = countDailyDone(k);
+            totalDone += c;
+            if (c === DAILY_GOAL_IDS.length) perfect++;
+          }
+          return {
+            pct: Math.round((totalDone / (daysCount * DAILY_GOAL_IDS.length)) * 100),
+            perfect
+          };
+        };
+
+        const avg7 = getAvgPct(7);
+        const avg30 = getAvgPct(30);
+        const wkWeights = countWeekWeights(today);
+        const wTarget = state.settings.weeklyWeightsGoal;
+
+        document.getElementById("metric-streak").textContent = `${streaks.current} ${streaks.current === 1 ? "day" : "days"}`;
+        document.getElementById("metric-best").textContent = `Best: ${streaks.best} ${streaks.best === 1 ? "day" : "days"}`;
+        document.getElementById("metric-7d").textContent = `${avg7.pct}%`;
+        document.getElementById("metric-weights-wk").textContent = `${wkWeights} / ${wTarget}`;
+        document.getElementById("metric-weights-streak").textContent = `${streaks.wStreak} wk streak`;
+        document.getElementById("metric-30d").textContent = `${avg30.pct}%`;
+        document.getElementById("metric-perfect-days").textContent = `${avg30.perfect} perfect ${avg30.perfect === 1 ? "day" : "days"}`;
+
+        // Range toggle state
+        document.getElementById("range-7-btn").classList.toggle("active", matrixRange === 7);
+        document.getElementById("range-30-btn").classList.toggle("active", matrixRange === 30);
+        document.getElementById("matrix-title").textContent = `${matrixRange}-Day Habit Matrix`;
+
+        // Build ordered keys oldest -> newest ending today
+        const keys = [];
+        for (let i = matrixRange - 1; i >= 0; i--) {
+          keys.push(addDays(today, -i));
+        }
+
+        // Bar chart
+        const barChart = document.getElementById("bar-chart");
+        barChart.innerHTML = "";
+        keys.forEach((k, idx) => {
+          const c = countDailyDone(k);
+          const pct = Math.round((c / DAILY_GOAL_IDS.length) * 100);
+          const col = document.createElement("div");
+          col.className = "bar-col";
+          const barH = c === 0 ? 4 : Math.max(8, Math.round(pct * 0.62));
+          const cls = c === 0 ? "empty" : (c === DAILY_GOAL_IDS.length ? "perfect" : "");
+          const d = parseDateKey(k);
+          let lbl = "";
+          if (matrixRange === 7) {
+            lbl = d.toLocaleDateString(undefined, { weekday: "narrow" });
+          } else if (idx === 0 || idx === 14 || idx === keys.length - 1) {
+            lbl = `${d.getMonth() + 1}/${d.getDate()}`;
+          }
+          col.title = `${k}: ${c}/${DAILY_GOAL_IDS.length} (${pct}%)`;
+          col.innerHTML = `<div class="bar-fill ${cls}" style="height:${barH}px"></div><span class="bar-lbl">${lbl}</span>`;
+          barChart.appendChild(col);
+        });
+
+        // Heatmap Matrix
+        const matrixEl = document.getElementById("matrix-container");
+        matrixEl.innerHTML = "";
+
+        const hdr = document.createElement("div");
+        hdr.className = "matrix-header-days";
+        const dayLbls = keys.map((k, idx) => {
+          const d = parseDateKey(k);
+          if (matrixRange === 7) {
+            return `<div class="matrix-day-lbl">${d.toLocaleDateString(undefined, { weekday: "narrow" })}<br>${d.getDate()}</div>`;
+          }
+          const showLbl = idx === 0 || idx === keys.length - 1 || d.getDate() === 1 || d.getDay() === 1;
+          return `<div class="matrix-day-lbl">${showLbl ? d.getDate() : ""}</div>`;
+        }).join("");
+        hdr.innerHTML = `<div class="matrix-goal"></div><div class="matrix-cells days-${matrixRange}">${dayLbls}</div><div class="matrix-pct"></div>`;
+        matrixEl.appendChild(hdr);
+
+        GOALS.forEach(g => {
+          const row = document.createElement("div");
+          row.className = "matrix-row";
+          let hits = 0;
+          const cells = document.createElement("div");
+          cells.className = `matrix-cells days-${matrixRange}`;
+
+          keys.forEach(k => {
+            const done = Boolean(state.days[k] && state.days[k].checks[g.id]);
+            if (done) hits++;
+            const cell = document.createElement("button");
+            cell.type = "button";
+            cell.className = `matrix-cell kind-${g.kind}${done ? " done" : ""}${k === today ? " today" : ""}`;
+            cell.title = `${g.shortLabel} on ${k}: ${done ? "Done" : "Not done"}`;
+            cell.setAttribute("aria-label", `Jump to ${k} for ${g.label}`);
+            cell.addEventListener("click", () => {
+              selectedDate = k;
+              switchView("today");
+            });
+            cells.appendChild(cell);
+          });
+
+          const pctText = g.kind === "weights"
+            ? `${hits}x`
+            : `${Math.round((hits / keys.length) * 100)}%`;
+
+          const lbl = document.createElement("div");
+          lbl.className = "matrix-goal";
+          lbl.textContent = g.shortLabel;
+          const pctEl = document.createElement("div");
+          pctEl.className = "matrix-pct";
+          pctEl.textContent = pctText;
+
+          row.appendChild(lbl);
+          row.appendChild(cells);
+          row.appendChild(pctEl);
+          matrixEl.appendChild(row);
+        });
+
+        // On 30-day view, scroll right so the most recent days are in view
+        if (matrixRange === 30) {
+          requestAnimationFrame(() => { matrixEl.scrollLeft = matrixEl.scrollWidth; });
+        } else {
+          matrixEl.scrollLeft = 0;
+        }
+      }
+
+      function renderAll() {
+        renderToday();
+        if (activeView === "progress") renderProgress();
+      }
+
+      function switchView(viewName) {
+        activeView = viewName;
+        document.getElementById("view-today").classList.toggle("active", viewName === "today");
+        document.getElementById("view-progress").classList.toggle("active", viewName === "progress");
+        const navToday = document.getElementById("nav-today");
+        const navProg = document.getElementById("nav-progress");
+        navToday.classList.toggle("active", viewName === "today");
+        navProg.classList.toggle("active", viewName === "progress");
+        navToday.setAttribute("aria-current", viewName === "today" ? "page" : "false");
+        navProg.setAttribute("aria-current", viewName === "progress" ? "page" : "false");
+        if (viewName === "progress") renderProgress();
+        window.scrollTo(0, 0);
+      }
+
+      // Settings & Backup modal
+      function openSettings() {
+        document.getElementById("theme-select").value = state.settings.theme;
+        document.getElementById("water-goal-input").value = state.settings.waterGoal;
+        document.getElementById("water-step-input").value = state.settings.waterStep;
+        document.getElementById("water-unit-select").value = state.settings.waterUnit;
+        document.getElementById("weights-goal-input").value = state.settings.weeklyWeightsGoal;
+        document.getElementById("settings-modal").classList.add("open");
+      }
+
+      function closeSettings() {
+        document.getElementById("settings-modal").classList.remove("open");
+        resetArmed = false;
+        clearTimeout(resetTimer);
+        document.getElementById("reset-all-btn").textContent = "Clear All Saved Progress";
+      }
+
+      function exportDownload() {
+        try {
+          const payload = JSON.stringify(state, null, 2);
+          const blob = new Blob([payload], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `daily-tracker-backup-${getTodayKey()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Backup downloaded");
+        } catch (_) {
+          showToast("Could not download backup");
+        }
+      }
+
+      function exportCopy() {
+        const payload = JSON.stringify(state, null, 2);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(payload).then(() => {
+            showToast("Backup JSON copied");
+          }).catch(() => fallbackCopy(payload));
+        } else {
+          fallbackCopy(payload);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.getElementById("import-textarea");
+        ta.value = text;
+        ta.focus();
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast("Backup JSON copied");
+        } catch (_) {
+          showToast("JSON placed in box — copy manually");
+        }
+      }
+
+      function restoreFromText(text) {
+        try {
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== "object" || (!parsed.days && !parsed.settings)) {
+            showToast("Invalid backup format");
+            return;
+          }
+          state = sanitizeState(parsed);
+          saveState();
+          applyTheme();
+          renderAll();
+          document.getElementById("import-textarea").value = "";
+          closeSettings();
+          showToast("Backup restored");
+        } catch (_) {
+          showToast("Could not parse JSON backup");
+        }
+      }
+
+      // Wire events
+      document.getElementById("prev-day-btn").addEventListener("click", () => {
+        selectedDate = addDays(selectedDate, -1);
+        renderToday();
+      });
+      document.getElementById("next-day-btn").addEventListener("click", () => {
+        selectedDate = addDays(selectedDate, 1);
+        renderToday();
+      });
+      document.getElementById("jump-today-btn").addEventListener("click", () => {
+        selectedDate = getTodayKey();
+        renderToday();
+      });
+
+      document.getElementById("nav-today").addEventListener("click", () => switchView("today"));
+      document.getElementById("nav-progress").addEventListener("click", () => switchView("progress"));
+
+      document.getElementById("range-7-btn").addEventListener("click", () => {
+        matrixRange = 7;
+        renderProgress();
+      });
+      document.getElementById("range-30-btn").addEventListener("click", () => {
+        matrixRange = 30;
+        renderProgress();
+      });
+
+      document.getElementById("open-settings-btn").addEventListener("click", openSettings);
+      document.getElementById("close-settings-btn").addEventListener("click", closeSettings);
+      document.getElementById("settings-modal").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closeSettings();
+      });
+
+      document.getElementById("save-settings-btn").addEventListener("click", () => {
+        const wg = Math.max(1, Math.min(500, Math.round(Number(document.getElementById("water-goal-input").value) || 64)));
+        const ws = Math.max(1, Math.min(100, Math.round(Number(document.getElementById("water-step-input").value) || 8)));
+        const wu = document.getElementById("water-unit-select").value;
+        const ww = Math.max(1, Math.min(7, Math.round(Number(document.getElementById("weights-goal-input").value) || 3)));
+        const th = document.getElementById("theme-select").value;
+        state.settings = { waterGoal: wg, waterStep: ws, waterUnit: wu, weeklyWeightsGoal: ww, theme: th };
+        saveState();
+        applyTheme();
+        renderAll();
+        closeSettings();
+        showToast("Settings saved");
+      });
+
+      document.getElementById("quick-export-btn").addEventListener("click", exportDownload);
+      document.getElementById("quick-import-btn").addEventListener("click", () => {
+        openSettings();
+        setTimeout(() => document.getElementById("import-textarea").focus(), 150);
+      });
+      document.getElementById("export-download-btn").addEventListener("click", exportDownload);
+      document.getElementById("export-copy-btn").addEventListener("click", exportCopy);
+
+      document.getElementById("import-file-btn").addEventListener("click", () => {
+        document.getElementById("import-file-input").click();
+      });
+      document.getElementById("import-file-input").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => restoreFromText(String(reader.result || ""));
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+      document.getElementById("import-apply-btn").addEventListener("click", () => {
+        const text = document.getElementById("import-textarea").value.trim();
+        if (!text) {
+          showToast("Paste backup JSON first");
+          return;
+        }
+        restoreFromText(text);
+      });
+
+      document.getElementById("reset-all-btn").addEventListener("click", () => {
+        const btn = document.getElementById("reset-all-btn");
+        if (!resetArmed) {
+          resetArmed = true;
+          btn.textContent = "Tap again to confirm wipe";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            resetArmed = false;
+            btn.textContent = "Clear All Saved Progress";
+          }, 4000);
+          return;
+        }
+        state = defaultState();
+        saveState();
+        applyTheme();
+        renderAll();
+        closeSettings();
+        showToast("All progress cleared");
+      });
+
+      window.addEventListener("scroll", () => {
+        document.getElementById("topbar").classList.toggle("scrolled", window.scrollY > 8);
+      }, { passive: true });
+
+      // Midnight rollover check when returning to app
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          const nowToday = getTodayKey();
+          if (nowToday !== lastKnownToday) {
+            if (selectedDate === lastKnownToday) selectedDate = nowToday;
+            lastKnownToday = nowToday;
+          }
+          renderAll();
+        }
+      });
+
+      applyTheme();
+      renderToday();
+    })();
+  </script>
+</body>
+</html>
