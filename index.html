@@ -18,9 +18,10 @@
       --bg: #f4f6f4;
       --surface: #ffffff;
       --surface-muted: #edf1ee;
+      --surface-elevated: #ffffff;
       --text: #141c19;
-      --text-muted: #5a6a64;
-      --text-subtle: #7e8e88;
+      --text-muted: #556660;
+      --text-subtle: #788882;
       --border: #dfe6e2;
       --primary: #0f766e;
       --primary-hover: #0d625c;
@@ -37,8 +38,10 @@
       --danger: #b91c1c;
       --danger-soft: #fee2e2;
       --success: #059669;
-      --shadow-sm: 0 1px 2px rgba(20, 28, 25, 0.04);
-      --shadow-md: 0 8px 24px rgba(20, 28, 25, 0.08);
+      --success-soft: #ecfdf5;
+      --focus-ring: rgba(15, 118, 110, 0.35);
+      --shadow-sm: 0 1px 2px rgba(20, 28, 25, 0.05);
+      --shadow-md: 0 10px 28px rgba(20, 28, 25, 0.09);
       --radius-lg: 18px;
       --radius-md: 14px;
       --radius-sm: 10px;
@@ -46,12 +49,13 @@
     }
 
     [data-theme="dark"] {
-      --bg: #0f1513;
-      --surface: #17211e;
-      --surface-muted: #202d29;
+      --bg: #0e1412;
+      --surface: #16201d;
+      --surface-muted: #1f2d29;
+      --surface-elevated: #1c2824;
       --text: #eef4f1;
       --text-muted: #9eb1aa;
-      --text-subtle: #738780;
+      --text-subtle: #768a83;
       --border: #283833;
       --primary: #14b8a6;
       --primary-hover: #2dd4bf;
@@ -68,8 +72,10 @@
       --danger: #f87171;
       --danger-soft: rgba(248, 113, 113, 0.16);
       --success: #34d399;
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.4);
+      --success-soft: rgba(52, 211, 153, 0.12);
+      --focus-ring: rgba(45, 212, 191, 0.4);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     * {
@@ -100,6 +106,24 @@
       background: transparent;
     }
 
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px var(--focus-ring);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
     .app-shell {
       max-width: 560px;
       margin: 0 auto;
@@ -112,10 +136,9 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: var(--bg);
-      background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
       border-bottom: 1px solid transparent;
       transition: border-color 0.2s ease;
@@ -168,16 +191,137 @@
       border: 1px solid var(--border);
       color: var(--text);
       box-shadow: var(--shadow-sm);
-      transition: background 0.15s ease, transform 0.1s ease;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
       flex-shrink: 0;
     }
 
-    .icon-btn:active {
-      transform: scale(0.95);
+    .icon-btn:not(:disabled):active {
+      transform: scale(0.94);
     }
 
-    .icon-btn:hover {
+    .icon-btn:not(:disabled):hover {
       background: var(--surface-muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn.accent {
+      background: var(--primary-soft);
+      border-color: color-mix(in srgb, var(--primary) 24%, var(--border));
+      color: var(--primary-text);
+    }
+
+    /* Wellness Facts Modal */
+    .fact-hero {
+      background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface-muted) 100%);
+      border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+      border-radius: 16px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .fact-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .fact-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--primary-text);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .fact-counter {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fact-habit-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fact-body {
+      font-size: 15px;
+      line-height: 1.52;
+      color: var(--text);
+      margin: 0;
+    }
+
+    .fact-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .fact-chip {
+      min-height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .fact-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .fact-pref-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .fact-pref-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .fact-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     /* Storage warning banner */
@@ -198,7 +342,7 @@
 
     /* Main content area */
     .view {
-      padding: 10px 16px 16px;
+      padding: 8px 16px 16px;
       display: none;
     }
 
@@ -220,21 +364,43 @@
       margin-bottom: 14px;
     }
 
-    .date-center {
+    .date-center-wrap {
+      position: relative;
       flex: 1;
-      text-align: center;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .date-picker-btn {
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      padding: 2px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
+      transition: background 0.15s ease;
+    }
+
+    .date-picker-btn:hover {
+      background: var(--surface-muted);
     }
 
     .date-label {
       font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .date-caret {
+      color: var(--text-subtle);
+      display: inline-flex;
     }
 
     .date-sub {
@@ -245,17 +411,29 @@
       gap: 6px;
     }
 
+    .native-date-input {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
     .today-jump {
-      padding: 2px 8px;
+      position: relative;
+      z-index: 2;
+      padding: 3px 9px;
       border-radius: 999px;
       background: var(--primary-soft);
       color: var(--primary-text);
       font-size: 11px;
-      font-weight: 600;
-      margin-left: 4px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-right: 2px;
     }
 
-    /* Summary Card (Ring + Weekly Weights) */
+    /* Summary Card */
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -263,6 +441,13 @@
       padding: 16px;
       box-shadow: var(--shadow-sm);
       margin-bottom: 18px;
+      transition: border-color 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .summary-card.all-done {
+      border-color: color-mix(in srgb, var(--success) 55%, var(--border));
+      background: linear-gradient(180deg, var(--success-soft) 0%, var(--surface) 58%);
+      box-shadow: 0 6px 20px color-mix(in srgb, var(--success) 12%, transparent);
     }
 
     .summary-top {
@@ -276,6 +461,16 @@
       width: 92px;
       height: 92px;
       flex-shrink: 0;
+    }
+
+    .summary-card.all-done .ring-wrap {
+      animation: ringPulse 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.06); }
+      100% { transform: scale(1); }
     }
 
     .ring-svg {
@@ -295,7 +490,7 @@
       stroke: var(--primary);
       stroke-width: 9;
       stroke-linecap: round;
-      transition: stroke-dashoffset 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: stroke-dashoffset 0.38s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.25s ease;
     }
 
     .ring-center {
@@ -313,6 +508,7 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.05;
+      font-variant-numeric: tabular-nums;
     }
 
     .ring-label {
@@ -332,7 +528,7 @@
     .summary-heading {
       font-size: 16px;
       font-weight: 700;
-      margin: 0 0 4px;
+      margin: 0 0 3px;
       letter-spacing: -0.01em;
     }
 
@@ -358,6 +554,7 @@
       font-weight: 600;
       background: var(--surface-muted);
       color: var(--text);
+      font-variant-numeric: tabular-nums;
     }
 
     .stat-pill.streak {
@@ -381,7 +578,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: 4px;
       gap: 8px;
     }
 
@@ -393,6 +590,12 @@
       gap: 6px;
     }
 
+    .week-strip-hint {
+      font-size: 11px;
+      color: var(--text-subtle);
+      margin: 0 0 9px;
+    }
+
     .week-badge {
       font-size: 12px;
       font-weight: 700;
@@ -400,6 +603,7 @@
       border-radius: 999px;
       background: var(--weights-soft);
       color: var(--weights);
+      font-variant-numeric: tabular-nums;
     }
 
     .week-badge.met {
@@ -422,7 +626,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
       padding: 4px 2px;
       font-size: 11px;
       font-weight: 600;
@@ -430,8 +634,8 @@
       transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
     }
 
-    .week-day-btn:active {
-      transform: scale(0.95);
+    .week-day-btn:not(:disabled):active {
+      transform: scale(0.94);
     }
 
     .week-day-btn.selected {
@@ -450,22 +654,27 @@
       height: 8px;
       border-radius: 50%;
       background: var(--border);
+      transition: background 0.18s ease, transform 0.18s ease;
     }
 
     .week-day-btn.done .week-dot {
       background: var(--weights);
+      transform: scale(1.15);
     }
 
     /* Group sections */
     .group {
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
-    .group-header {
+    .group-header-btn {
+      width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 4px 8px;
+      padding: 4px 4px 8px;
+      text-align: left;
+      border-radius: 8px;
     }
 
     .group-title {
@@ -480,10 +689,35 @@
       margin: 0;
     }
 
+    .group-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .group-count {
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
+      padding: 2px 8px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .group.group-complete .group-count {
+      background: var(--primary-soft);
+      color: var(--primary-text);
+    }
+
+    .group-chevron {
+      color: var(--text-subtle);
+      transition: transform 0.2s ease;
+      display: inline-flex;
+    }
+
+    .group.collapsed .group-chevron {
+      transform: rotate(-90deg);
     }
 
     .goal-list {
@@ -492,6 +726,10 @@
       border-radius: var(--radius-lg);
       overflow: hidden;
       box-shadow: var(--shadow-sm);
+    }
+
+    .group.collapsed .goal-list {
+      display: none;
     }
 
     .goal-row {
@@ -526,14 +764,14 @@
       place-items: center;
       flex-shrink: 0;
       color: transparent;
-      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.15s ease, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .goal-row.checked .goal-check {
       background: var(--primary);
       border-color: var(--primary);
       color: #ffffff;
-      transform: scale(1.04);
+      transform: scale(1.06);
     }
 
     .goal-row.checked.kind-water .goal-check {
@@ -555,6 +793,11 @@
       flex-shrink: 0;
       background: var(--surface-muted);
       color: var(--text-muted);
+      transition: opacity 0.2s ease;
+    }
+
+    .goal-row.checked .goal-icon {
+      opacity: 0.72;
     }
 
     .goal-icon.morning { background: var(--morning-soft); color: var(--morning); }
@@ -573,7 +816,7 @@
       font-size: 15px;
       font-weight: 600;
       display: block;
-      transition: color 0.15s ease;
+      transition: color 0.18s ease;
     }
 
     .goal-sub {
@@ -581,6 +824,7 @@
       color: var(--text-muted);
       display: block;
       margin-top: 1px;
+      font-variant-numeric: tabular-nums;
     }
 
     .goal-row.checked .goal-name {
@@ -591,12 +835,13 @@
 
     .goal-tag {
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 3px 8px;
       border-radius: 999px;
       background: var(--surface-muted);
       color: var(--text-muted);
       flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
     }
 
     .goal-row.checked .goal-tag {
@@ -627,7 +872,7 @@
       width: 0%;
       border-radius: 999px;
       background: var(--water);
-      transition: width 0.25s ease;
+      transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .water-controls {
@@ -643,17 +888,19 @@
       font-weight: 700;
       color: var(--water);
       white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .water-btns {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .mini-btn {
-      min-height: 44px;
-      min-width: 44px;
+      min-height: 40px;
+      min-width: 40px;
       padding: 0 12px;
       border-radius: 10px;
       background: var(--surface-muted);
@@ -664,6 +911,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      font-variant-numeric: tabular-nums;
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
@@ -705,12 +953,14 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
+      font-variant-numeric: tabular-nums;
     }
 
     .metric-sub {
       font-size: 12px;
       color: var(--text-subtle);
       margin-top: 3px;
+      font-variant-numeric: tabular-nums;
     }
 
     .card {
@@ -744,6 +994,12 @@
       gap: 2px;
     }
 
+    .segmented.full {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+
     .seg-btn {
       min-height: 36px;
       padding: 0 12px;
@@ -751,7 +1007,7 @@
       font-size: 12px;
       font-weight: 700;
       color: var(--text-muted);
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .seg-btn.active {
@@ -760,13 +1016,36 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Mini Bar Chart */
+    /* Interactive Bar Chart */
+    .bar-chart-wrap {
+      position: relative;
+      padding-top: 10px;
+    }
+
+    .bar-ref-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 10px;
+      border-top: 1px dashed var(--border);
+      pointer-events: none;
+    }
+
+    .bar-ref-label {
+      position: absolute;
+      right: 0;
+      top: -15px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+
     .bar-chart {
+      position: relative;
       display: flex;
       align-items: flex-end;
       gap: 4px;
-      height: 86px;
-      padding-top: 8px;
+      height: 92px;
     }
 
     .bar-col {
@@ -776,17 +1055,25 @@
       flex-direction: column;
       align-items: center;
       justify-content: flex-end;
-      gap: 4px;
+      gap: 5px;
       min-width: 0;
+      padding: 0;
+      border-radius: 6px;
     }
 
     .bar-fill {
       width: 100%;
       border-radius: 4px 4px 2px 2px;
       background: var(--primary);
-      min-height: 3px;
-      opacity: 0.85;
-      transition: height 0.25s ease;
+      min-height: 4px;
+      opacity: 0.78;
+      transition: height 0.28s ease, opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .bar-col.selected .bar-fill {
+      opacity: 1;
+      outline: 2px solid var(--text);
+      outline-offset: 1px;
     }
 
     .bar-fill.empty {
@@ -796,13 +1083,38 @@
 
     .bar-fill.perfect {
       background: var(--success);
-      opacity: 1;
+      opacity: 0.95;
     }
 
     .bar-lbl {
       font-size: 10px;
       color: var(--text-subtle);
       font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      height: 13px;
+    }
+
+    .bar-detail {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-detail-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary-text);
+      white-space: nowrap;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
     }
 
     /* Heatmap Matrix */
@@ -813,22 +1125,35 @@
       padding: 0 4px 4px;
     }
 
-    .matrix-row {
+    .matrix-row,
+    .matrix-header-days {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 0;
-      border-bottom: 1px solid var(--border);
       min-width: max-content;
       width: 100%;
+    }
+
+    .matrix-row {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
     }
 
     .matrix-row:last-child {
       border-bottom: none;
     }
 
+    .matrix-header-days {
+      padding-bottom: 6px;
+    }
+
     .matrix-goal {
-      width: 122px;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--surface);
+      width: 118px;
+      padding-right: 6px;
       flex-shrink: 0;
       font-size: 12px;
       font-weight: 600;
@@ -845,25 +1170,30 @@
     }
 
     .matrix-cells.days-7 {
-      grid-template-columns: repeat(7, minmax(22px, 1fr));
+      grid-template-columns: repeat(7, minmax(26px, 1fr));
     }
 
     .matrix-cells.days-30 {
-      grid-template-columns: repeat(30, minmax(12px, 1fr));
-      gap: 2px;
+      grid-template-columns: repeat(30, minmax(18px, 1fr));
+      gap: 3px;
     }
 
     .matrix-cell {
       aspect-ratio: 1;
-      min-height: 12px;
-      border-radius: 4px;
+      min-height: 18px;
+      border-radius: 5px;
       background: var(--surface-muted);
       border: 1px solid transparent;
       padding: 0;
+      transition: transform 0.1s ease;
+    }
+
+    .matrix-cell:active {
+      transform: scale(0.9);
     }
 
     .matrix-cells.days-30 .matrix-cell {
-      border-radius: 2px;
+      border-radius: 4px;
     }
 
     .matrix-cell.done {
@@ -884,21 +1214,13 @@
     }
 
     .matrix-pct {
-      width: 34px;
+      width: 36px;
       text-align: right;
       flex-shrink: 0;
       font-size: 11px;
       font-weight: 700;
       color: var(--text-muted);
-    }
-
-    .matrix-header-days {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding-bottom: 6px;
-      min-width: max-content;
-      width: 100%;
+      font-variant-numeric: tabular-nums;
     }
 
     .matrix-day-lbl {
@@ -906,9 +1228,10 @@
       font-size: 10px;
       font-weight: 700;
       color: var(--text-subtle);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Backup Quick Card */
+    /* Buttons */
     .btn-row {
       display: flex;
       gap: 8px;
@@ -947,6 +1270,13 @@
       color: var(--danger);
     }
 
+    .btn.sm {
+      min-height: 36px;
+      padding: 0 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
       position: fixed;
@@ -954,7 +1284,6 @@
       right: 0;
       bottom: 0;
       z-index: 30;
-      background: var(--surface);
       background: color-mix(in srgb, var(--surface) 92%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -993,7 +1322,7 @@
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(10, 16, 14, 0.5);
+      background: rgba(10, 16, 14, 0.52);
       display: none;
       align-items: flex-end;
       justify-content: center;
@@ -1020,13 +1349,25 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .modal-title {
       font-size: 18px;
       font-weight: 700;
       margin: 0;
+    }
+
+    .modal-tabs {
+      margin-bottom: 16px;
+    }
+
+    .modal-pane {
+      display: none;
+    }
+
+    .modal-pane.active {
+      display: block;
     }
 
     .field {
@@ -1044,6 +1385,12 @@
     .field-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .field-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -1077,7 +1424,92 @@
       margin: 6px 0 10px;
     }
 
-    /* Toast */
+    /* Habit Manager inside Settings */
+    .habit-manage-list {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+
+    .habit-manage-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .habit-manage-row:last-child {
+      border-bottom: none;
+    }
+
+    .habit-manage-row.archived {
+      opacity: 0.55;
+    }
+
+    .habit-manage-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .habit-manage-name {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .habit-manage-meta {
+      font-size: 11px;
+      color: var(--text-subtle);
+    }
+
+    .habit-manage-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .tiny-icon-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tiny-icon-btn.danger {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-color: transparent;
+    }
+
+    .add-habit-box {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .backup-status {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: var(--surface-muted);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Toast with optional Undo */
     .toast {
       position: fixed;
       left: 50%;
@@ -1085,7 +1517,7 @@
       transform: translateX(-50%) translateY(16px);
       background: var(--text);
       color: var(--surface);
-      padding: 10px 16px;
+      padding: 10px 14px 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -1095,14 +1527,24 @@
       transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 60;
       max-width: calc(100vw - 32px);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .toast.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-undo {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 18%, transparent);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
     }
 
     @media (max-width: 430px) {
@@ -1111,11 +1553,11 @@
         font-size: 11px;
       }
       .matrix-cells.days-7 {
-        grid-template-columns: repeat(7, minmax(18px, 1fr));
+        grid-template-columns: repeat(7, minmax(22px, 1fr));
         gap: 3px;
       }
       .matrix-pct {
-        width: 30px;
+        width: 32px;
       }
     }
 
@@ -1141,12 +1583,21 @@
           </div>
           <h1 class="brand-title">Daily Tracker</h1>
         </div>
-        <button class="icon-btn" id="open-settings-btn" type="button" aria-label="Settings and Backup">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-          </svg>
-        </button>
+        <div class="topbar-actions">
+          <button class="icon-btn accent" id="open-facts-btn" type="button" aria-label="Habit benefits and wellness facts" title="Why these habits matter">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18h6"></path>
+              <path d="M10 22h4"></path>
+              <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+            </svg>
+          </button>
+          <button class="icon-btn" id="open-settings-btn" type="button" aria-label="Settings, Habits, and Backup">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -1160,19 +1611,27 @@
         <button class="icon-btn" id="prev-day-btn" type="button" aria-label="Previous day">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
         </button>
-        <div class="date-center">
-          <div class="date-label" id="date-label">Today</div>
-          <div class="date-sub">
-            <span id="date-sub-text"></span>
-            <button class="today-jump" id="jump-today-btn" type="button" style="display:none;">Go to Today</button>
+        <div class="date-center-wrap">
+          <div class="date-picker-btn" aria-hidden="true">
+            <div class="date-label">
+              <span id="date-label">Today</span>
+              <span class="date-caret">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </span>
+            </div>
+            <div class="date-sub">
+              <span id="date-sub-text"></span>
+            </div>
           </div>
+          <input class="native-date-input" id="date-picker-input" type="date" aria-label="Jump to date" />
         </div>
+        <button class="today-jump" id="jump-today-btn" type="button" style="display:none;">Today</button>
         <button class="icon-btn" id="next-day-btn" type="button" aria-label="Next day">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
         </button>
       </div>
 
-      <section class="summary-card" aria-label="Daily progress summary">
+      <section class="summary-card" id="summary-card" aria-label="Daily progress summary">
         <div class="summary-top">
           <div class="ring-wrap">
             <svg class="ring-svg" viewBox="0 0 100 100">
@@ -1185,8 +1644,8 @@
             </div>
           </div>
           <div class="summary-stats">
-            <h2 class="summary-heading" id="summary-heading">Let's get started</h2>
-            <p class="summary-note" id="summary-note">9 daily habits plus 3x/week weights.</p>
+            <h2 class="summary-heading" id="summary-heading">Ready for today</h2>
+            <p class="summary-note" id="summary-note"></p>
             <div class="pill-row">
               <span class="stat-pill streak" id="streak-pill">0d streak</span>
               <span class="stat-pill" id="weights-pill">Weights 0/3</span>
@@ -1194,7 +1653,7 @@
           </div>
         </div>
 
-        <div class="week-strip">
+        <div class="week-strip" id="week-strip">
           <div class="week-strip-head">
             <div class="week-strip-title">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
@@ -1204,6 +1663,7 @@
             </div>
             <span class="week-badge" id="week-badge">0 / 3</span>
           </div>
+          <p class="week-strip-hint">Tap any day below to log or remove a weights session.</p>
           <div class="week-days" id="week-days"></div>
         </div>
       </section>
@@ -1222,9 +1682,9 @@
         <div class="metric-card">
           <div class="metric-label">7-Day Average</div>
           <div class="metric-val" id="metric-7d">0%</div>
-          <div class="metric-sub">Daily habits (9/day)</div>
+          <div class="metric-sub" id="metric-7d-sub">Daily habits</div>
         </div>
-        <div class="metric-card">
+        <div class="metric-card" id="metric-weights-card">
           <div class="metric-label">Weights This Week</div>
           <div class="metric-val" id="metric-weights-wk">0 / 3</div>
           <div class="metric-sub" id="metric-weights-streak">0 wk streak</div>
@@ -1240,17 +1700,24 @@
         <div class="card-head">
           <h2 class="card-title">Daily Completion</h2>
           <div class="segmented" role="tablist" aria-label="Time range">
-            <button class="seg-btn active" id="range-7-btn" type="button" data-range="7">7 Days</button>
-            <button class="seg-btn" id="range-30-btn" type="button" data-range="30">30 Days</button>
+            <button class="seg-btn active" id="range-7-btn" type="button" role="tab" aria-selected="true" data-range="7">7 Days</button>
+            <button class="seg-btn" id="range-30-btn" type="button" role="tab" aria-selected="false" data-range="30">30 Days</button>
           </div>
         </div>
-        <div class="bar-chart" id="bar-chart" aria-label="Daily completion bar chart"></div>
+        <div class="bar-chart-wrap">
+          <div class="bar-ref-line"><span class="bar-ref-label">100%</span></div>
+          <div class="bar-chart" id="bar-chart" aria-label="Daily completion bar chart"></div>
+        </div>
+        <div class="bar-detail" id="bar-detail">
+          <span id="bar-detail-text">Tap any bar to inspect a day</span>
+          <button class="bar-detail-link" id="bar-detail-open" type="button" style="display:none;">Open day →</button>
+        </div>
       </section>
 
       <section class="card">
         <div class="card-head">
           <h2 class="card-title" id="matrix-title">7-Day Habit Matrix</h2>
-          <span class="helper-text" style="margin:0;">Tap a day square to edit</span>
+          <span class="helper-text" style="margin:0;">Tap a square to edit</span>
         </div>
         <div class="matrix-scroll" id="matrix-container"></div>
       </section>
@@ -1259,12 +1726,12 @@
         <div class="card-head">
           <h2 class="card-title">Backup &amp; Portability</h2>
         </div>
-        <p class="helper-text" style="margin-top:0;">
-          Your check-offs are saved only on this phone/browser. Export a JSON backup anytime to move devices or keep a copy.
+        <p class="helper-text" style="margin-top:0;" id="progress-backup-note">
+          Your check-offs are saved only on this device/browser. Export a JSON backup anytime to move devices or keep a copy.
         </p>
         <div class="btn-row">
           <button class="btn primary" id="quick-export-btn" type="button">Download Backup</button>
-          <button class="btn" id="quick-import-btn" type="button">Open Import</button>
+          <button class="btn" id="quick-import-btn" type="button">Import Backup</button>
         </div>
       </section>
     </main>
@@ -1293,11 +1760,47 @@
     </div>
   </nav>
 
-  <!-- SETTINGS & BACKUP MODAL -->
+  <!-- WELLNESS FACTS MODAL -->
+  <div class="modal-backdrop" id="facts-modal" role="dialog" aria-modal="true" aria-labelledby="facts-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 class="modal-title" id="facts-title">Why These Habits Matter</h2>
+        <button class="icon-btn" id="close-facts-btn" type="button" aria-label="Close wellness facts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="fact-hero">
+        <div class="fact-badge-row">
+          <span class="fact-badge" id="fact-badge">Daily Wellness Fact</span>
+          <span class="fact-counter" id="fact-counter">1 / 1</span>
+        </div>
+        <h3 class="fact-habit-title" id="fact-habit-title"></h3>
+        <p class="fact-body" id="fact-body"></p>
+      </div>
+
+      <div class="fact-chips" id="fact-chips" aria-label="Filter facts by habit"></div>
+
+      <label class="fact-pref-row" for="show-daily-fact-checkbox">
+        <span>Show a daily wellness fact on first visit</span>
+        <input id="show-daily-fact-checkbox" type="checkbox" checked />
+      </label>
+
+      <div class="fact-actions">
+        <button class="btn" id="next-fact-btn" type="button">Another Fact</button>
+        <button class="btn primary" id="done-fact-btn" type="button">Got it!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SETTINGS, HABITS & BACKUP MODAL -->
   <div class="modal-backdrop" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal">
       <div class="modal-head">
-        <h2 class="modal-title" id="settings-title">Settings &amp; Data</h2>
+        <h2 class="modal-title" id="settings-title">Settings</h2>
         <button class="icon-btn" id="close-settings-btn" type="button" aria-label="Close settings">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -1306,80 +1809,131 @@
         </button>
       </div>
 
-      <div class="field">
-        <label for="theme-select">Appearance</label>
-        <select class="select" id="theme-select">
-          <option value="auto">Match phone setting</option>
-          <option value="light">Light mode</option>
-          <option value="dark">Dark mode</option>
-        </select>
+      <div class="segmented full modal-tabs" role="tablist" aria-label="Settings sections">
+        <button class="seg-btn active" type="button" role="tab" aria-selected="true" data-tab="prefs">General</button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="habits">Habits</button>
+        <button class="seg-btn" type="button" role="tab" aria-selected="false" data-tab="data">Backup</button>
       </div>
 
-      <div class="field">
-        <label>Water Goal Settings</label>
-        <div class="field-grid">
-          <input class="input" id="water-goal-input" type="number" min="1" max="500" step="1" aria-label="Daily water target" />
-          <input class="input" id="water-step-input" type="number" min="1" max="100" step="1" aria-label="Quick add step" />
-          <select class="select" id="water-unit-select" aria-label="Water unit">
-            <option value="oz">oz</option>
-            <option value="cups">cups</option>
-            <option value="mL">mL</option>
-          </select>
+      <!-- TAB 1: GENERAL PREFERENCES -->
+      <div class="modal-pane active" id="pane-prefs">
+        <div class="field">
+          <label>Appearance</label>
+          <div class="segmented full" role="tablist" aria-label="Theme selection" id="theme-segmented">
+            <button class="seg-btn" type="button" role="tab" data-theme-val="auto">Auto</button>
+            <button class="seg-btn" type="button" role="tab" data-theme-val="light">Light</button>
+            <button class="seg-btn" type="button" role="tab" data-theme-val="dark">Dark</button>
+          </div>
         </div>
-        <div class="helper-text">Target / quick-add step / unit (e.g., 64 / 8 / oz or 8 / 1 / cups).</div>
+
+        <div class="field">
+          <label>Water Goal</label>
+          <div class="field-grid">
+            <input class="input tabular" id="water-goal-input" type="number" min="1" max="10000" step="1" aria-label="Daily water target" />
+            <input class="input tabular" id="water-step-input" type="number" min="1" max="2000" step="1" aria-label="Quick add step" />
+            <select class="select" id="water-unit-select" aria-label="Water unit">
+              <option value="oz">oz</option>
+              <option value="cups">cups</option>
+              <option value="mL">mL</option>
+            </select>
+          </div>
+          <div class="helper-text">Target / quick-add step / unit (e.g., 64 / 8 / oz, 8 / 1 / cups, or 2000 / 250 / mL).</div>
+        </div>
+
+        <div class="field">
+          <label for="weights-goal-input">Weekly Weights Target (days / week)</label>
+          <input class="input tabular" id="weights-goal-input" type="number" min="1" max="7" step="1" />
+        </div>
+
+        <button class="btn primary" id="save-settings-btn" type="button" style="width:100%;">Save Preferences</button>
       </div>
 
-      <div class="field">
-        <label for="weights-goal-input">Weekly Weights Target (days / week)</label>
-        <input class="input" id="weights-goal-input" type="number" min="1" max="7" step="1" />
-      </div>
+      <!-- TAB 2: MANAGE HABITS -->
+      <div class="modal-pane" id="pane-habits">
+        <p class="helper-text" style="margin-top:0;">Reorder, pause, or add custom daily habits. Past history is always preserved.</p>
+        <div class="habit-manage-list" id="habit-manage-list"></div>
 
-      <button class="btn primary" id="save-settings-btn" type="button" style="width:100%;">Save Settings</button>
-
-      <div class="divider"></div>
-
-      <div class="field">
-        <label>Export Backup (JSON)</label>
-        <div class="btn-row">
-          <button class="btn" id="export-download-btn" type="button">Download .json</button>
-          <button class="btn" id="export-copy-btn" type="button">Copy JSON</button>
+        <div class="add-habit-box">
+          <div class="field" style="margin-bottom:10px;">
+            <label for="new-habit-name">Add a Daily Habit</label>
+            <input class="input" id="new-habit-name" type="text" maxlength="48" placeholder="e.g., Read 20 minutes" />
+          </div>
+          <div class="field-grid-2" style="margin-bottom:10px;">
+            <select class="select" id="new-habit-group" aria-label="Habit group">
+              <option value="morning">Morning</option>
+              <option value="fitness">Daytime &amp; Fitness</option>
+              <option value="nutrition">Supplements &amp; Nutrition</option>
+              <option value="bedtime">Bedtime</option>
+            </select>
+            <select class="select" id="new-habit-icon" aria-label="Habit icon">
+              <option value="spark">Spark</option>
+              <option value="sun">Sun</option>
+              <option value="walk">Walk</option>
+              <option value="pill">Pill</option>
+              <option value="leaf">Leaf</option>
+              <option value="macro">Nutrition</option>
+              <option value="moon">Moon</option>
+              <option value="book">Book</option>
+              <option value="heart">Heart</option>
+            </select>
+          </div>
+          <button class="btn primary" id="add-habit-btn" type="button" style="width:100%;">Add Habit</button>
         </div>
       </div>
 
-      <div class="field">
-        <label for="import-textarea">Import Backup (JSON)</label>
-        <div class="btn-row" style="margin-bottom:8px;">
-          <button class="btn" id="import-file-btn" type="button">Choose .json file</button>
-          <input id="import-file-input" type="file" accept=".json,application/json" style="display:none;" />
-        </div>
-        <textarea class="textarea" id="import-textarea" placeholder="Or paste exported JSON backup here..."></textarea>
-        <div class="btn-row" style="margin-top:8px;">
-          <button class="btn primary" id="import-apply-btn" type="button">Restore Backup</button>
-        </div>
-        <div class="helper-text">Restoring replaces current saved data with the backup contents.</div>
-      </div>
+      <!-- TAB 3: BACKUP & DATA -->
+      <div class="modal-pane" id="pane-data">
+        <div class="backup-status" id="backup-status">No backup exported yet.</div>
 
-      <div class="divider"></div>
+        <div class="field">
+          <label>Export Backup (JSON)</label>
+          <div class="btn-row">
+            <button class="btn" id="export-download-btn" type="button">Download .json</button>
+            <button class="btn" id="export-copy-btn" type="button">Copy JSON</button>
+          </div>
+        </div>
 
-      <div class="field" style="margin-bottom:0;">
-        <label>Reset Data</label>
-        <button class="btn danger" id="reset-all-btn" type="button" style="width:100%;">Clear All Saved Progress</button>
+        <div class="field">
+          <label for="import-textarea">Import Backup (JSON)</label>
+          <div class="btn-row" style="margin-bottom:8px;">
+            <button class="btn" id="import-file-btn" type="button">Choose .json file</button>
+            <input id="import-file-input" type="file" accept=".json,application/json" style="display:none;" />
+          </div>
+          <textarea class="textarea" id="import-textarea" placeholder="Or paste exported JSON backup here..."></textarea>
+          <div class="btn-row" style="margin-top:8px;">
+            <button class="btn primary" id="import-apply-btn" type="button">Restore Backup</button>
+          </div>
+          <div class="helper-text">Compatible with v1 and v2 backups. Restoring replaces current saved data.</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field" style="margin-bottom:0;">
+          <label>Danger Zone</label>
+          <button class="btn danger" id="reset-all-btn" type="button" style="width:100%;">Clear All Saved Progress</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-msg"></span>
+    <button class="toast-undo" id="toast-undo-btn" type="button" style="display:none;">Undo</button>
+  </div>
 
   <script>
     (function () {
       "use strict";
 
+      /* =====================================================================
+         1. CONSTANTS, ICONS & DEFAULT SCHEMA
+         ===================================================================== */
       const STORAGE_KEY = "daily_tracker_v1_data";
-      const touchIconEl = document.querySelector('link[rel="apple-touch-icon"]');
-      const ICON_180 = touchIconEl ? touchIconEl.getAttribute("href") : "";
       const RING_CIRCUMFERENCE = 2 * Math.PI * 41; // 257.61
 
-      // Attach inline Web App Manifest for Android Chrome polish
+      const touchIconEl = document.querySelector('link[rel="apple-touch-icon"]');
+      const ICON_180 = touchIconEl ? touchIconEl.getAttribute("href") : "";
+
       try {
         const manifestObj = {
           name: "Daily Tracker",
@@ -1388,9 +1942,7 @@
           display: "standalone",
           background_color: "#f4f6f4",
           theme_color: "#0f766e",
-          icons: [
-            { src: ICON_180, sizes: "180x180", type: "image/png" }
-          ]
+          icons: [{ src: ICON_180, sizes: "180x180", type: "image/png" }]
         };
         const manifestUrl = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifestObj));
         const manifestLink = document.getElementById("app-manifest");
@@ -1408,30 +1960,63 @@
         drop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>',
         tooth: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4c-2.5 0-4 2-4 5 0 2.7 1.2 4.4 2 7 .5 1.7 1 5 2.5 5s1.8-3 2.5-5c.4-1.2 1.1-2 2-2s1.6.8 2 2c.7 2 1 5 2.5 5s2-3.3 2.5-5c.8-2.6 2-4.3 2-7 0-3-1.5-5-4-5-1.6 0-2.8.9-5 .9S8.6 4 7 4Z"></path></svg>',
         moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
-        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+        book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>',
+        heart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+        chevron: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>'
       };
 
       const GROUPS = [
-        { id: "morning", label: "Morning" },
-        { id: "fitness", label: "Daytime & Fitness" },
-        { id: "nutrition", label: "Supplements & Nutrition" },
-        { id: "bedtime", label: "Bedtime" }
+        { id: "morning", label: "Morning", iconClass: "morning" },
+        { id: "fitness", label: "Daytime & Fitness", iconClass: "fitness" },
+        { id: "nutrition", label: "Supplements & Nutrition", iconClass: "supp" },
+        { id: "bedtime", label: "Bedtime", iconClass: "bedtime" }
       ];
 
-      const GOALS = [
-        { id: "wash_face_am", label: "Wash face in morning", shortLabel: "Wash face AM", group: "morning", icon: "sun", iconClass: "morning", kind: "daily" },
-        { id: "walk", label: "Walk every day", shortLabel: "Walk", group: "fitness", icon: "walk", iconClass: "fitness", kind: "daily" },
-        { id: "weights", label: "Weights 3 times/week", shortLabel: "Weights", group: "fitness", icon: "dumbbell", iconClass: "weights", kind: "weights", sub: "Counts toward your weekly target" },
-        { id: "creatine", label: "Creatine", shortLabel: "Creatine", group: "nutrition", icon: "pill", iconClass: "supp", kind: "daily" },
-        { id: "fiber", label: "Fiber", shortLabel: "Fiber", group: "nutrition", icon: "leaf", iconClass: "supp", kind: "daily" },
-        { id: "magnesium", label: "Magnesium", shortLabel: "Magnesium", group: "nutrition", icon: "spark", iconClass: "supp", kind: "daily" },
-        { id: "macros", label: "Macros", shortLabel: "Macros", group: "nutrition", icon: "macro", iconClass: "supp", kind: "daily" },
-        { id: "water", label: "Water goal", shortLabel: "Water", group: "nutrition", icon: "drop", iconClass: "water", kind: "water" },
-        { id: "brush_floss", label: "Brush and floss at bedtime", shortLabel: "Brush & floss", group: "bedtime", icon: "tooth", iconClass: "bedtime", kind: "daily" },
-        { id: "face_routine_pm", label: "Face routine at night", shortLabel: "Face routine PM", group: "bedtime", icon: "moon", iconClass: "bedtime", kind: "daily" }
-      ];
+      function defaultGoals() {
+        return [
+          { id: "wash_face_am", label: "Wash face in morning", shortLabel: "Wash face AM", group: "morning", icon: "sun", iconClass: "morning", kind: "daily", active: true },
+          { id: "walk", label: "Walk every day", shortLabel: "Walk", group: "fitness", icon: "walk", iconClass: "fitness", kind: "daily", active: true },
+          { id: "weights", label: "Weights", shortLabel: "Weights", group: "fitness", icon: "dumbbell", iconClass: "weights", kind: "weights", sub: "Counts toward your weekly target", active: true },
+          { id: "creatine", label: "Creatine", shortLabel: "Creatine", group: "nutrition", icon: "pill", iconClass: "supp", kind: "daily", active: true },
+          { id: "fiber", label: "Fiber", shortLabel: "Fiber", group: "nutrition", icon: "leaf", iconClass: "supp", kind: "daily", active: true },
+          { id: "magnesium", label: "Magnesium", shortLabel: "Magnesium", group: "nutrition", icon: "spark", iconClass: "supp", kind: "daily", active: true },
+          { id: "macros", label: "Macros", shortLabel: "Macros", group: "nutrition", icon: "macro", iconClass: "supp", kind: "daily", active: true },
+          { id: "water", label: "Water goal", shortLabel: "Water", group: "nutrition", icon: "drop", iconClass: "water", kind: "water", active: true },
+          { id: "brush_floss", label: "Brush and floss at bedtime", shortLabel: "Brush & floss", group: "bedtime", icon: "tooth", iconClass: "bedtime", kind: "daily", active: true },
+          { id: "face_routine_pm", label: "Face routine at night", shortLabel: "Face routine PM", group: "bedtime", icon: "moon", iconClass: "bedtime", kind: "daily", active: true }
+        ];
+      }
 
-      const DAILY_GOAL_IDS = GOALS.filter(g => g.kind !== "weights").map(g => g.id);
+      const UNIT_PRESETS = {
+        oz: { goal: 64, step: 8 },
+        cups: { goal: 8, step: 1 },
+        mL: { goal: 2000, step: 250 }
+      };
+
+      const HABIT_FACTS = [
+        { habitId: "fiber", title: "Daily Fiber", icon: "leaf", iconClass: "supp", text: "Daily fiber feeds beneficial gut bacteria, supporting smoother digestion, steadier energy, and a stronger immune system." },
+        { habitId: "fiber", title: "Daily Fiber", icon: "leaf", iconClass: "supp", text: "Soluble fiber slows sugar absorption after meals, helping keep blood sugar steady and supporting healthy cholesterol levels." },
+        { habitId: "fiber", title: "Daily Fiber", icon: "leaf", iconClass: "supp", text: "Hitting your daily fiber goal keeps you feeling satisfied longer and helps prevent afternoon energy crashes." },
+        { habitId: "walk", title: "Walking Every Day", icon: "walk", iconClass: "fitness", text: "A daily walk lowers stress hormones, boosts mood-lifting endorphins, and clears mental fog in as little as 15–20 minutes." },
+        { habitId: "walk", title: "Walking Every Day", icon: "walk", iconClass: "fitness", text: "Consistent daily walking strengthens your heart, keeps joints moving smoothly, and helps you fall into deeper sleep at night." },
+        { habitId: "walk", title: "Walking Every Day", icon: "walk", iconClass: "fitness", text: "Even a short walk after a meal helps your muscles absorb glucose naturally, keeping your energy smooth and steady." },
+        { habitId: "weights", title: "Strength Training", icon: "dumbbell", iconClass: "weights", text: "Lifting weights a few times a week builds lean muscle and strengthens bone density—one of the best long-term investments for women's health." },
+        { habitId: "weights", title: "Strength Training", icon: "dumbbell", iconClass: "weights", text: "Strength training supports your resting metabolism, improves posture and balance, and makes everyday movement feel effortless." },
+        { habitId: "weights", title: "Strength Training", icon: "dumbbell", iconClass: "weights", text: "Regular resistance workouts are linked to better mood, stronger joints, and higher day-to-day confidence and energy." },
+        { habitId: "creatine", title: "Daily Creatine", icon: "pill", iconClass: "supp", text: "Creatine helps your muscles produce quick energy during workouts and supports faster strength and recovery." },
+        { habitId: "creatine", title: "Daily Creatine", icon: "pill", iconClass: "supp", text: "Research shows daily creatine also supports brain energy, focus, and mental clarity—especially on busy or low-sleep days." },
+        { habitId: "magnesium", title: "Daily Magnesium", icon: "spark", iconClass: "supp", text: "Magnesium powers over 300 reactions in the body, helping muscles relax, easing tension, and supporting calm, restful sleep." },
+        { habitId: "magnesium", title: "Daily Magnesium", icon: "spark", iconClass: "supp", text: "Getting enough magnesium daily supports healthy nerve function, steady energy production, and post-workout recovery." },
+        { habitId: "macros", title: "Balanced Macros", icon: "macro", iconClass: "supp", text: "Hitting your protein and macro goals helps preserve lean muscle, stabilizes hunger, and keeps your energy steady all day." },
+        { habitId: "macros", title: "Balanced Macros", icon: "macro", iconClass: "supp", text: "Balanced nutrition gives your body the right mix of fuel for workouts, hormone health, and overnight recovery." },
+        { habitId: "water", title: "Staying Hydrated", icon: "drop", iconClass: "water", text: "Even mild dehydration can trigger fatigue, headaches, and brain fog—hitting your water goal keeps focus, mood, and skin glowing." },
+        { habitId: "water", title: "Staying Hydrated", icon: "drop", iconClass: "water", text: "Drinking enough water helps daily fiber work its best, cushions your joints, and keeps digestion running smoothly." },
+        { habitId: "wash_face_am", title: "Morning Face Wash", icon: "sun", iconClass: "morning", text: "Washing your face in the morning clears overnight oil and sweat, giving your skin a fresh, clean base for moisturizer and SPF." },
+        { habitId: "brush_floss", title: "Brush & Floss at Bedtime", icon: "tooth", iconClass: "bedtime", text: "Brushing and flossing before bed removes plaque before saliva slows down overnight, protecting your gums and tooth enamel." },
+        { habitId: "brush_floss", title: "Brush & Floss at Bedtime", icon: "tooth", iconClass: "bedtime", text: "Healthy gums protect more than your smile—consistent oral care is closely linked to long-term heart and whole-body health." },
+        { habitId: "face_routine_pm", title: "Nighttime Face Routine", icon: "moon", iconClass: "bedtime", text: "Your skin does its deepest repair work while you sleep—a nightly routine removes the day's buildup and locks in hydration." }
+      ];
 
       function defaultSettings() {
         return {
@@ -1439,19 +2024,25 @@
           waterStep: 8,
           waterUnit: "oz",
           weeklyWeightsGoal: 3,
-          theme: "auto"
+          theme: "auto",
+          lastBackupAt: null,
+          showDailyFact: true,
+          lastFactDate: null
         };
       }
 
       function defaultState() {
         return {
-          version: 1,
+          version: 2,
           settings: defaultSettings(),
+          goals: defaultGoals(),
           days: {}
         };
       }
 
-      // Safe localStorage helpers
+      /* =====================================================================
+         2. STORAGE & MIGRATION
+         ===================================================================== */
       let storageAvailable = true;
 
       function checkStorage() {
@@ -1465,6 +2056,30 @@
         }
       }
 
+      function sanitizeGoal(g) {
+        if (!g || typeof g !== "object" || typeof g.id !== "string" || !g.id.trim()) return null;
+        const validGroups = GROUPS.map(gr => gr.id);
+        const group = validGroups.includes(g.group) ? g.group : "morning";
+        const kind = ["daily", "water", "weights"].includes(g.kind) ? g.kind : "daily";
+        const icon = ICONS[g.icon] ? g.icon : "spark";
+        const groupDef = GROUPS.find(gr => gr.id === group);
+        const iconClass = kind === "water" ? "water" : (kind === "weights" ? "weights" : (g.iconClass || groupDef.iconClass));
+        const label = String(g.label || "Habit").trim().slice(0, 48) || "Habit";
+        const shortLabel = String(g.shortLabel || label).trim().slice(0, 18) || label.slice(0, 18);
+        return {
+          id: g.id.trim(),
+          label,
+          shortLabel,
+          group,
+          icon,
+          iconClass,
+          kind,
+          sub: g.sub ? String(g.sub).slice(0, 60) : "",
+          active: g.active !== false,
+          custom: Boolean(g.custom)
+        };
+      }
+
       function sanitizeState(raw) {
         const clean = defaultState();
         if (!raw || typeof raw !== "object") return clean;
@@ -1474,26 +2089,49 @@
           const wg = Number(s.waterGoal);
           const ws = Number(s.waterStep);
           const ww = Number(s.weeklyWeightsGoal);
-          clean.settings.waterGoal = Number.isFinite(wg) && wg >= 1 && wg <= 500 ? Math.round(wg) : 64;
-          clean.settings.waterStep = Number.isFinite(ws) && ws >= 1 && ws <= 100 ? Math.round(ws) : 8;
           clean.settings.waterUnit = ["oz", "cups", "mL"].includes(s.waterUnit) ? s.waterUnit : "oz";
+          clean.settings.waterGoal = Number.isFinite(wg) && wg >= 1 && wg <= 10000 ? Math.round(wg) : UNIT_PRESETS[clean.settings.waterUnit].goal;
+          clean.settings.waterStep = Number.isFinite(ws) && ws >= 1 && ws <= 2000 ? Math.round(ws) : UNIT_PRESETS[clean.settings.waterUnit].step;
           clean.settings.weeklyWeightsGoal = Number.isFinite(ww) && ww >= 1 && ww <= 7 ? Math.round(ww) : 3;
           clean.settings.theme = ["auto", "light", "dark"].includes(s.theme) ? s.theme : "auto";
+          clean.settings.lastBackupAt = typeof s.lastBackupAt === "string" ? s.lastBackupAt : null;
+          clean.settings.showDailyFact = s.showDailyFact !== false;
+          clean.settings.lastFactDate = typeof s.lastFactDate === "string" ? s.lastFactDate : null;
         }
 
+        if (Array.isArray(raw.goals) && raw.goals.length > 0) {
+          const seen = new Set();
+          const parsedGoals = [];
+          raw.goals.forEach(item => {
+            const g = sanitizeGoal(item);
+            if (g && !seen.has(g.id)) {
+              seen.add(g.id);
+              parsedGoals.push(g);
+            }
+          });
+          if (parsedGoals.length > 0) clean.goals = parsedGoals;
+        }
+
+        const goalIds = clean.goals.map(g => g.id);
         if (raw.days && typeof raw.days === "object") {
           Object.keys(raw.days).forEach(key => {
             if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return;
             const entry = raw.days[key];
             if (!entry || typeof entry !== "object") return;
             const checks = {};
-            GOALS.forEach(g => {
-              checks[g.id] = Boolean(entry.checks && entry.checks[g.id]);
+            goalIds.forEach(id => {
+              checks[id] = Boolean(entry.checks && entry.checks[id]);
             });
+            // Also preserve any check keys from archived/removed habits
+            if (entry.checks && typeof entry.checks === "object") {
+              Object.keys(entry.checks).forEach(k => {
+                if (!(k in checks)) checks[k] = Boolean(entry.checks[k]);
+              });
+            }
             const wAmt = Number(entry.waterAmount);
             clean.days[key] = {
               checks,
-              waterAmount: Number.isFinite(wAmt) && wAmt >= 0 ? Math.min(2000, Math.round(wAmt)) : 0
+              waterAmount: Number.isFinite(wAmt) && wAmt >= 0 ? Math.min(30000, Math.round(wAmt)) : 0
             };
           });
         }
@@ -1525,7 +2163,9 @@
         }
       }
 
-      // Local-timezone safe date helpers (uses noon to avoid DST shifts)
+      /* =====================================================================
+         3. DATE & STATS UTILITIES
+         ===================================================================== */
       function toDateKey(date) {
         const y = date.getFullYear();
         const m = String(date.getMonth() + 1).padStart(2, "0");
@@ -1534,8 +2174,8 @@
       }
 
       function parseDateKey(key) {
-        const parts = key.split("-").map(Number);
-        return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0);
+        const [y, m, d] = key.split("-").map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0, 0);
       }
 
       function addDays(key, delta) {
@@ -1550,7 +2190,7 @@
 
       function getWeekKeys(anchorKey) {
         const d = parseDateKey(anchorKey);
-        const dow = d.getDay(); // 0=Sun..6=Sat
+        const dow = d.getDay();
         const diffToMon = dow === 0 ? -6 : 1 - dow;
         const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() + diffToMon, 12, 0, 0, 0);
         const keys = [];
@@ -1567,7 +2207,6 @@
         const longFmt = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
         if (key === today) return { title: "Today", sub: longFmt, isToday: true };
         if (key === addDays(today, -1)) return { title: "Yesterday", sub: longFmt, isToday: false };
-        if (key === addDays(today, 1)) return { title: "Tomorrow", sub: longFmt, isToday: false };
         return {
           title: d.toLocaleDateString(undefined, { weekday: "long" }),
           sub: d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }),
@@ -1578,41 +2217,60 @@
       function formatShortRange(weekKeys) {
         const s = parseDateKey(weekKeys[0]);
         const e = parseDateKey(weekKeys[6]);
-        const sStr = s.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-        const eStr = e.toLocaleDateString(undefined, { month: "short", day: "numeric" });
-        return `${sStr} – ${eStr}`;
+        return `${s.toLocaleDateString(undefined, { month: "short", day: "numeric" })} – ${e.toLocaleDateString(undefined, { month: "short", day: "numeric" })}`;
+      }
+
+      function getActiveGoals() {
+        return state.goals.filter(g => g.active !== false);
+      }
+
+      function getActiveDailyGoalIds() {
+        return getActiveGoals().filter(g => g.kind !== "weights").map(g => g.id);
+      }
+
+      function hasActiveWeightsGoal() {
+        return getActiveGoals().some(g => g.kind === "weights");
+      }
+
+      function getGoalDisplayLabel(g) {
+        if (g.kind === "weights") {
+          const t = state.settings.weeklyWeightsGoal;
+          return `${g.label} (${t}x/week)`;
+        }
+        return g.label;
       }
 
       function getDayData(key) {
-        const existing = state.days[key];
-        if (existing) return existing;
+        if (state.days[key]) return state.days[key];
         const checks = {};
-        GOALS.forEach(g => { checks[g.id] = false; });
+        state.goals.forEach(g => { checks[g.id] = false; });
         return { checks, waterAmount: 0 };
       }
 
       function ensureDayData(key) {
-        if (!state.days[key]) {
-          state.days[key] = getDayData(key);
-        }
+        if (!state.days[key]) state.days[key] = getDayData(key);
         return state.days[key];
       }
 
       function isDayComplete(key) {
+        const dailyIds = getActiveDailyGoalIds();
+        if (dailyIds.length === 0) return false;
         const d = state.days[key];
         if (!d) return false;
-        return DAILY_GOAL_IDS.every(id => Boolean(d.checks[id]));
+        return dailyIds.every(id => Boolean(d.checks[id]));
       }
 
       function countDailyDone(key) {
         const d = state.days[key];
         if (!d) return 0;
-        return DAILY_GOAL_IDS.reduce((sum, id) => sum + (d.checks[id] ? 1 : 0), 0);
+        return getActiveDailyGoalIds().reduce((sum, id) => sum + (d.checks[id] ? 1 : 0), 0);
       }
 
       function countWeekWeights(anchorKey) {
+        const wGoal = state.goals.find(g => g.kind === "weights");
+        if (!wGoal) return 0;
         return getWeekKeys(anchorKey).reduce((sum, k) => {
-          return sum + (state.days[k] && state.days[k].checks.weights ? 1 : 0);
+          return sum + (state.days[k] && state.days[k].checks[wGoal.id] ? 1 : 0);
         }, 0);
       }
 
@@ -1629,23 +2287,17 @@
           }
         }
 
-        // Best daily streak across recorded dates
-        const keys = Object.keys(state.days).filter(k => isDayComplete(k)).sort();
+        const keys = Object.keys(state.days).filter(k => k <= today && isDayComplete(k)).sort();
         let best = 0;
         let run = 0;
         let prev = null;
         keys.forEach(k => {
-          if (prev && addDays(prev, 1) === k) {
-            run++;
-          } else {
-            run = 1;
-          }
+          run = (prev && addDays(prev, 1) === k) ? run + 1 : 1;
           if (run > best) best = run;
           prev = k;
         });
         if (current > best) best = current;
 
-        // Weekly weights streak (Mon-Sun)
         const target = state.settings.weeklyWeightsGoal;
         let wStreak = 0;
         let anchor = countWeekWeights(today) >= target ? today : addDays(today, -7);
@@ -1661,24 +2313,38 @@
         return { current, best, wStreak };
       }
 
-      // App state
+      /* =====================================================================
+         4. APP RUNTIME STATE & FEEDBACK
+         ===================================================================== */
       let state = loadState();
       let lastKnownToday = getTodayKey();
       let selectedDate = lastKnownToday;
       let activeView = "today";
       let matrixRange = 7;
+      let selectedBarDate = lastKnownToday;
+      let collapsedGroups = {};
+      let goalsDomBuilt = false;
       let toastTimer = null;
+      let undoCallback = null;
       let resetArmed = false;
       let resetTimer = null;
+      let lastFocusBeforeModal = null;
+      let activeFactFilter = "all";
+      let activeFactIndex = 0;
 
-      // Theme application
+      function vibrate(ms) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (_) {}
+      }
+
       const darkMQ = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
       function applyTheme() {
         const pref = state.settings.theme || "auto";
         const useDark = pref === "dark" || (pref === "auto" && darkMQ && darkMQ.matches);
         document.documentElement.setAttribute("data-theme", useDark ? "dark" : "light");
         const metaTheme = document.querySelector('meta[name="theme-color"]');
-        if (metaTheme) metaTheme.setAttribute("content", useDark ? "#0f1513" : "#0f766e");
+        if (metaTheme) metaTheme.setAttribute("content", useDark ? "#0e1412" : "#0f766e");
       }
       if (darkMQ && darkMQ.addEventListener) {
         darkMQ.addEventListener("change", () => {
@@ -1686,193 +2352,177 @@
         });
       }
 
-      // Toast
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.add("show");
+      function showToast(msg, onUndo) {
+        const toast = document.getElementById("toast");
+        const msgEl = document.getElementById("toast-msg");
+        const undoBtn = document.getElementById("toast-undo-btn");
+        msgEl.textContent = msg;
+        undoCallback = typeof onUndo === "function" ? onUndo : null;
+        undoBtn.style.display = undoCallback ? "inline-block" : "none";
+        toast.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+          undoCallback = null;
+        }, undoCallback ? 4200 : 2400);
       }
 
-      // Toggle goal
+      document.getElementById("toast-undo-btn").addEventListener("click", () => {
+        if (undoCallback) {
+          const fn = undoCallback;
+          undoCallback = null;
+          document.getElementById("toast").classList.remove("show");
+          fn();
+        }
+      });
+
+      /* =====================================================================
+         5. ACTIONS
+         ===================================================================== */
       function toggleGoal(dateKey, goalId) {
+        const today = getTodayKey();
+        if (dateKey > today) return;
+
+        const goal = state.goals.find(g => g.id === goalId);
+        if (!goal) return;
+
         const prevComplete = isDayComplete(dateKey);
         const prevWeights = countWeekWeights(dateKey);
         const day = ensureDayData(dateKey);
-        const nextVal = !day.checks[goalId];
+        const prevChecked = Boolean(day.checks[goalId]);
+        const prevWater = day.waterAmount;
+        const nextVal = !prevChecked;
+
         day.checks[goalId] = nextVal;
 
-        // Keep water counter gently synced on direct checkbox tap
-        if (goalId === "water" && nextVal && day.waterAmount < state.settings.waterGoal) {
-          day.waterAmount = state.settings.waterGoal;
+        if (goal.kind === "water") {
+          if (nextVal && day.waterAmount < state.settings.waterGoal) {
+            day.waterAmount = state.settings.waterGoal;
+          } else if (!nextVal && day.waterAmount >= state.settings.waterGoal) {
+            day.waterAmount = 0;
+          }
         }
 
+        vibrate(10);
         saveState();
         renderAll();
 
+        const dailyTotal = getActiveDailyGoalIds().length;
         if (!prevComplete && isDayComplete(dateKey)) {
-          showToast("All 9 daily goals complete!");
-        } else if (goalId === "weights" && nextVal && prevWeights < state.settings.weeklyWeightsGoal && countWeekWeights(dateKey) >= state.settings.weeklyWeightsGoal) {
+          vibrate(25);
+          showToast(`All ${dailyTotal} daily goals complete!`);
+        } else if (goal.kind === "weights" && nextVal && prevWeights < state.settings.weeklyWeightsGoal && countWeekWeights(dateKey) >= state.settings.weeklyWeightsGoal) {
+          vibrate(20);
           showToast(`Weekly weights target met (${state.settings.weeklyWeightsGoal}/${state.settings.weeklyWeightsGoal})!`);
+        } else if (goal.kind === "water" && !nextVal && prevWater > 0) {
+          showToast("Water cleared", () => {
+            const d = ensureDayData(dateKey);
+            d.waterAmount = prevWater;
+            d.checks[goalId] = prevChecked;
+            saveState();
+            renderAll();
+          });
         }
       }
 
       function adjustWater(dateKey, delta) {
+        const today = getTodayKey();
+        if (dateKey > today) return;
+
+        const waterGoalObj = state.goals.find(g => g.kind === "water");
+        if (!waterGoalObj) return;
+
         const prevComplete = isDayComplete(dateKey);
         const day = ensureDayData(dateKey);
-        const maxWater = Math.max(state.settings.waterGoal * 3, 250);
+        const prevWater = day.waterAmount;
+        const prevChecked = Boolean(day.checks[waterGoalObj.id]);
+        const maxWater = Math.max(state.settings.waterGoal * 3, 2000);
+
         if (delta === 0) {
           day.waterAmount = 0;
-          day.checks.water = false;
+          day.checks[waterGoalObj.id] = false;
         } else {
           day.waterAmount = Math.max(0, Math.min(maxWater, day.waterAmount + delta));
-          day.checks.water = day.waterAmount >= state.settings.waterGoal;
+          day.checks[waterGoalObj.id] = day.waterAmount >= state.settings.waterGoal;
         }
+
+        vibrate(8);
         saveState();
         renderAll();
-        if (!prevComplete && isDayComplete(dateKey)) {
-          showToast("All 9 daily goals complete!");
+
+        const dailyTotal = getActiveDailyGoalIds().length;
+        if (delta === 0 && prevWater > 0) {
+          showToast("Water reset to 0", () => {
+            const d = ensureDayData(dateKey);
+            d.waterAmount = prevWater;
+            d.checks[waterGoalObj.id] = prevChecked;
+            saveState();
+            renderAll();
+          });
+        } else if (!prevComplete && isDayComplete(dateKey)) {
+          vibrate(25);
+          showToast(`All ${dailyTotal} daily goals complete!`);
         }
       }
 
-      // Render Today View
-      function renderToday() {
-        const f = formatFriendlyDate(selectedDate);
-        document.getElementById("date-label").textContent = f.title;
-        document.getElementById("date-sub-text").textContent = f.sub;
-        document.getElementById("jump-today-btn").style.display = f.isToday ? "none" : "inline-block";
-
-        const dailyDone = countDailyDone(selectedDate);
-        const dailyTotal = DAILY_GOAL_IDS.length;
-        const pct = dailyTotal ? dailyDone / dailyTotal : 0;
-        const ringFill = document.getElementById("ring-fill");
-        ringFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
-        ringFill.style.stroke = pct >= 1 ? "var(--success)" : "var(--primary)";
-        document.getElementById("ring-count").textContent = `${dailyDone}/${dailyTotal}`;
-
-        const heading = document.getElementById("summary-heading");
-        const note = document.getElementById("summary-note");
-        if (dailyDone === 0) {
-          heading.textContent = f.isToday ? "Ready for today" : "No check-offs yet";
-          note.textContent = `${dailyTotal} daily habits plus ${state.settings.weeklyWeightsGoal}x/week weights.`;
-        } else if (dailyDone < dailyTotal) {
-          heading.textContent = `${dailyTotal - dailyDone} left to go`;
-          note.textContent = `${Math.round(pct * 100)}% of daily habits checked off.`;
-        } else {
-          heading.textContent = "Daily goals complete!";
-          note.textContent = "Every daily habit is checked off.";
-        }
-
-        const streaks = computeStreaks();
-        const streakPill = document.getElementById("streak-pill");
-        streakPill.textContent = `${streaks.current}d streak`;
-
-        const weekKeys = getWeekKeys(selectedDate);
-        const wkWeights = countWeekWeights(selectedDate);
-        const wTarget = state.settings.weeklyWeightsGoal;
-        const weightsPill = document.getElementById("weights-pill");
-        weightsPill.textContent = `Weights ${wkWeights}/${wTarget}`;
-        weightsPill.classList.toggle("done", wkWeights >= wTarget);
-
-        const isThisWeek = weekKeys.includes(getTodayKey());
-        document.getElementById("week-range-label").textContent = isThisWeek
-          ? `This Week (${formatShortRange(weekKeys)})`
-          : `Week of ${formatShortRange(weekKeys)}`;
-
-        const weekBadge = document.getElementById("week-badge");
-        weekBadge.textContent = `${wkWeights} / ${wTarget}${wkWeights >= wTarget ? " done" : ""}`;
-        weekBadge.classList.toggle("met", wkWeights >= wTarget);
-
-        // Weekly Mon-Sun weights buttons
-        const weekDaysEl = document.getElementById("week-days");
-        const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
-        weekDaysEl.innerHTML = "";
-        weekKeys.forEach((k, idx) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "week-day-btn";
-          const checked = Boolean(state.days[k] && state.days[k].checks.weights);
-          if (checked) btn.classList.add("done");
-          if (k === selectedDate) btn.classList.add("selected");
-          btn.setAttribute("aria-label", `Toggle weights for ${k}`);
-          btn.innerHTML = `<span>${dayNames[idx]}</span><span class="week-dot"></span>`;
-          btn.addEventListener("click", () => toggleGoal(k, "weights"));
-          weekDaysEl.appendChild(btn);
-        });
-
-        // Grouped goals list
-        const day = getDayData(selectedDate);
+      /* =====================================================================
+         6. TODAY VIEW (IN-PLACE DOM PATCHING + EVENT DELEGATION)
+         ===================================================================== */
+      function buildGoalsDOM() {
         const container = document.getElementById("goals-container");
         container.innerHTML = "";
+        const activeGoals = getActiveGoals();
 
         GROUPS.forEach(group => {
-          const items = GOALS.filter(g => g.group === group.id);
-          const groupDone = items.filter(g => day.checks[g.id]).length;
+          const items = activeGoals.filter(g => g.group === group.id);
+          if (items.length === 0) return;
 
           const section = document.createElement("section");
           section.className = "group";
+          section.dataset.groupId = group.id;
+          if (collapsedGroups[group.id]) section.classList.add("collapsed");
+
           section.innerHTML = `
-            <div class="group-header">
+            <button type="button" class="group-header-btn" data-toggle-group="${group.id}" aria-expanded="${!collapsedGroups[group.id]}">
               <h3 class="group-title">${group.label}</h3>
-              <span class="group-count">${groupDone} / ${items.length}</span>
-            </div>
+              <span class="group-meta">
+                <span class="group-count" data-group-count="${group.id}">0 / ${items.length}</span>
+                <span class="group-chevron" aria-hidden="true">${ICONS.chevron}</span>
+              </span>
+            </button>
           `;
 
           const list = document.createElement("div");
           list.className = "goal-list";
 
           items.forEach(g => {
-            const checked = Boolean(day.checks[g.id]);
             const row = document.createElement("div");
-            row.className = `goal-row kind-${g.kind}${checked ? " checked" : ""}`;
+            row.className = `goal-row kind-${g.kind}`;
+            row.dataset.goalRow = g.id;
 
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.className = "goal-btn";
-            btn.setAttribute("aria-pressed", String(checked));
-
-            let subText = g.sub || "";
-            let tagHtml = "";
-            if (g.kind === "water") {
-              subText = `${day.waterAmount} / ${state.settings.waterGoal} ${state.settings.waterUnit}`;
-            } else if (g.kind === "weights") {
-              tagHtml = `<span class="goal-tag">${wkWeights}/${wTarget} wk</span>`;
-            }
-
-            btn.innerHTML = `
-              <span class="goal-check" aria-hidden="true">${ICONS.check}</span>
-              <span class="goal-icon ${g.iconClass}" aria-hidden="true">${ICONS[g.icon]}</span>
-              <span class="goal-text">
-                <span class="goal-name">${g.label}</span>
-                ${subText ? `<span class="goal-sub">${subText}</span>` : ""}
-              </span>
-              ${tagHtml}
+            row.innerHTML = `
+              <button type="button" class="goal-btn" data-toggle-goal="${g.id}" aria-pressed="false">
+                <span class="goal-check" aria-hidden="true">${ICONS.check}</span>
+                <span class="goal-icon ${g.iconClass}" aria-hidden="true">${ICONS[g.icon] || ICONS.spark}</span>
+                <span class="goal-text">
+                  <span class="goal-name" data-goal-name="${g.id}"></span>
+                  <span class="goal-sub" data-goal-sub="${g.id}" style="display:none;"></span>
+                </span>
+                <span class="goal-tag" data-goal-tag="${g.id}" style="display:none;"></span>
+              </button>
             `;
-            btn.addEventListener("click", () => toggleGoal(selectedDate, g.id));
-            row.appendChild(btn);
 
             if (g.kind === "water") {
-              const wPct = Math.min(100, Math.round((day.waterAmount / state.settings.waterGoal) * 100));
-              const step = state.settings.waterStep;
-              const unit = state.settings.waterUnit;
               const panel = document.createElement("div");
               panel.className = "water-panel";
+              panel.dataset.waterPanel = g.id;
               panel.innerHTML = `
-                <div class="water-bar-track"><div class="water-bar-fill" style="width:${wPct}%"></div></div>
+                <div class="water-bar-track"><div class="water-bar-fill" data-water-fill></div></div>
                 <div class="water-controls">
-                  <span class="water-readout">${wPct}%</span>
-                  <div class="water-btns">
-                    <button type="button" class="mini-btn" data-wdelta="${-step}" aria-label="Subtract ${step} ${unit}">−${step}</button>
-                    <button type="button" class="mini-btn primary" data-wdelta="${step}" aria-label="Add ${step} ${unit}">+${step} ${unit}</button>
-                    ${step === 8 && unit === "oz" ? `<button type="button" class="mini-btn primary" data-wdelta="16" aria-label="Add 16 oz">+16</button>` : ""}
-                    ${day.waterAmount > 0 ? `<button type="button" class="mini-btn" data-wdelta="0" aria-label="Reset water">Reset</button>` : ""}
-                  </div>
+                  <span class="water-readout" data-water-pct>0%</span>
+                  <div class="water-btns" data-water-btns></div>
                 </div>
               `;
-              panel.querySelectorAll("button[data-wdelta]").forEach(wb => {
-                wb.addEventListener("click", () => adjustWater(selectedDate, Number(wb.getAttribute("data-wdelta"))));
-              });
               row.appendChild(panel);
             }
 
@@ -1882,24 +2532,217 @@
           section.appendChild(list);
           container.appendChild(section);
         });
+
+        goalsDomBuilt = true;
       }
 
-      // Render Progress View
+      function renderToday() {
+        const today = getTodayKey();
+        if (selectedDate > today) selectedDate = today;
+
+        const f = formatFriendlyDate(selectedDate);
+        document.getElementById("date-label").textContent = f.title;
+        document.getElementById("date-sub-text").textContent = f.sub;
+        document.getElementById("jump-today-btn").style.display = f.isToday ? "none" : "inline-block";
+        document.getElementById("next-day-btn").disabled = f.isToday;
+
+        const dateInput = document.getElementById("date-picker-input");
+        dateInput.max = today;
+        dateInput.value = selectedDate;
+
+        const dailyIds = getActiveDailyGoalIds();
+        const dailyTotal = dailyIds.length;
+        const dailyDone = countDailyDone(selectedDate);
+        const pct = dailyTotal ? dailyDone / dailyTotal : 0;
+        const isAllDone = dailyTotal > 0 && dailyDone >= dailyTotal;
+
+        const summaryCard = document.getElementById("summary-card");
+        summaryCard.classList.toggle("all-done", isAllDone);
+
+        const ringFill = document.getElementById("ring-fill");
+        ringFill.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct));
+        ringFill.style.stroke = isAllDone ? "var(--success)" : "var(--primary)";
+        document.getElementById("ring-count").textContent = `${dailyDone}/${dailyTotal}`;
+
+        const heading = document.getElementById("summary-heading");
+        const note = document.getElementById("summary-note");
+        const hasWeights = hasActiveWeightsGoal();
+        if (dailyDone === 0) {
+          heading.textContent = f.isToday ? "Ready for today" : "No check-offs yet";
+          note.textContent = hasWeights
+            ? `${dailyTotal} daily habits plus ${state.settings.weeklyWeightsGoal}x/week weights.`
+            : `${dailyTotal} daily habits to check off.`;
+        } else if (!isAllDone) {
+          heading.textContent = `${dailyTotal - dailyDone} left to go`;
+          note.textContent = `${Math.round(pct * 100)}% of daily habits checked off.`;
+        } else {
+          heading.textContent = "All daily goals complete!";
+          note.textContent = "Every daily habit is checked off.";
+        }
+
+        const streaks = computeStreaks();
+        document.getElementById("streak-pill").textContent = `${streaks.current}d streak`;
+
+        const weekStrip = document.getElementById("week-strip");
+        const weightsPill = document.getElementById("weights-pill");
+        const wkWeights = countWeekWeights(selectedDate);
+        const wTarget = state.settings.weeklyWeightsGoal;
+
+        weekStrip.style.display = hasWeights ? "block" : "none";
+        weightsPill.style.display = hasWeights ? "inline-flex" : "none";
+
+        if (hasWeights) {
+          weightsPill.textContent = `Weights ${wkWeights}/${wTarget}`;
+          weightsPill.classList.toggle("done", wkWeights >= wTarget);
+
+          const weekKeys = getWeekKeys(selectedDate);
+          const isThisWeek = weekKeys.includes(today);
+          document.getElementById("week-range-label").textContent = isThisWeek
+            ? `This Week (${formatShortRange(weekKeys)})`
+            : `Week of ${formatShortRange(weekKeys)}`;
+
+          const weekBadge = document.getElementById("week-badge");
+          weekBadge.textContent = `${wkWeights} / ${wTarget}${wkWeights >= wTarget ? " done" : ""}`;
+          weekBadge.classList.toggle("met", wkWeights >= wTarget);
+
+          const wGoal = state.goals.find(g => g.kind === "weights");
+          const weekDaysEl = document.getElementById("week-days");
+          const dayNames = ["M", "T", "W", "T", "F", "S", "S"];
+          weekDaysEl.innerHTML = "";
+          weekKeys.forEach((k, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "week-day-btn";
+            const checked = Boolean(state.days[k] && wGoal && state.days[k].checks[wGoal.id]);
+            const isFuture = k > today;
+            if (checked) btn.classList.add("done");
+            if (k === selectedDate) btn.classList.add("selected");
+            btn.disabled = isFuture;
+            btn.setAttribute("aria-pressed", String(checked));
+            btn.setAttribute("aria-label", `Toggle weights for ${k}`);
+            btn.innerHTML = `<span>${dayNames[idx]}</span><span class="week-dot"></span>`;
+            btn.addEventListener("click", () => {
+              if (wGoal) toggleGoal(k, wGoal.id);
+            });
+            weekDaysEl.appendChild(btn);
+          });
+        }
+
+        // Build checklist structure once, then update in place so CSS transitions animate cleanly
+        if (!goalsDomBuilt) buildGoalsDOM();
+
+        const day = getDayData(selectedDate);
+        const activeGoals = getActiveGoals();
+
+        GROUPS.forEach(group => {
+          const section = document.querySelector(`.group[data-group-id="${group.id}"]`);
+          if (!section) return;
+          const items = activeGoals.filter(g => g.group === group.id);
+          const doneCount = items.filter(g => day.checks[g.id]).length;
+          const isGroupDone = items.length > 0 && doneCount === items.length;
+          section.classList.toggle("group-complete", isGroupDone);
+          const countEl = section.querySelector(`[data-group-count="${group.id}"]`);
+          if (countEl) countEl.textContent = isGroupDone ? `${doneCount}/${items.length} ✓` : `${doneCount} / ${items.length}`;
+        });
+
+        activeGoals.forEach(g => {
+          const row = document.querySelector(`.goal-row[data-goal-row="${g.id}"]`);
+          if (!row) return;
+          const checked = Boolean(day.checks[g.id]);
+          row.classList.toggle("checked", checked);
+
+          const btn = row.querySelector(`[data-toggle-goal="${g.id}"]`);
+          if (btn) btn.setAttribute("aria-pressed", String(checked));
+
+          const nameEl = row.querySelector(`[data-goal-name="${g.id}"]`);
+          if (nameEl) nameEl.textContent = getGoalDisplayLabel(g);
+
+          const subEl = row.querySelector(`[data-goal-sub="${g.id}"]`);
+          if (subEl) {
+            let subText = g.sub || "";
+            if (g.kind === "water") {
+              subText = `${day.waterAmount} / ${state.settings.waterGoal} ${state.settings.waterUnit}`;
+            }
+            subEl.textContent = subText;
+            subEl.style.display = subText ? "block" : "none";
+          }
+
+          const tagEl = row.querySelector(`[data-goal-tag="${g.id}"]`);
+          if (tagEl) {
+            if (g.kind === "weights") {
+              tagEl.textContent = `${wkWeights}/${wTarget} wk`;
+              tagEl.style.display = "inline-block";
+            } else {
+              tagEl.style.display = "none";
+            }
+          }
+
+          if (g.kind === "water") {
+            const wPct = Math.min(100, Math.round((day.waterAmount / state.settings.waterGoal) * 100));
+            const fillEl = row.querySelector("[data-water-fill]");
+            const pctEl = row.querySelector("[data-water-pct]");
+            const btnsEl = row.querySelector("[data-water-btns]");
+            if (fillEl) fillEl.style.width = `${wPct}%`;
+            if (pctEl) pctEl.textContent = `${wPct}%`;
+
+            if (btnsEl) {
+              const step = state.settings.waterStep;
+              const step2 = step * 2;
+              const unit = state.settings.waterUnit;
+              const hasWater = day.waterAmount > 0;
+              const sig = `${step}-${unit}-${hasWater}`;
+              if (btnsEl.dataset.sig !== sig) {
+                btnsEl.dataset.sig = sig;
+                btnsEl.innerHTML = `
+                  <button type="button" class="mini-btn" data-wdelta="${-step}" aria-label="Subtract ${step} ${unit}">−${step}</button>
+                  <button type="button" class="mini-btn primary" data-wdelta="${step}" aria-label="Add ${step} ${unit}">+${step} ${unit}</button>
+                  <button type="button" class="mini-btn primary" data-wdelta="${step2}" aria-label="Add ${step2} ${unit}">+${step2}</button>
+                  ${hasWater ? `<button type="button" class="mini-btn" data-wdelta="0" aria-label="Reset water">Reset</button>` : ""}
+                `;
+              }
+            }
+          }
+        });
+      }
+
+      /* =====================================================================
+         7. PROGRESS VIEW
+         ===================================================================== */
+      function renderBarDetail(key) {
+        selectedBarDate = key;
+        const dailyTotal = getActiveDailyGoalIds().length;
+        const c = countDailyDone(key);
+        const pct = dailyTotal ? Math.round((c / dailyTotal) * 100) : 0;
+        const d = parseDateKey(key);
+        const dateStr = d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" });
+        document.getElementById("bar-detail-text").textContent = `${dateStr} · ${c}/${dailyTotal} (${pct}%)`;
+        const openBtn = document.getElementById("bar-detail-open");
+        openBtn.style.display = "inline-block";
+        openBtn.dataset.openDate = key;
+
+        document.querySelectorAll("#bar-chart .bar-col").forEach(col => {
+          col.classList.toggle("selected", col.dataset.barDate === key);
+        });
+      }
+
       function renderProgress() {
         const today = getTodayKey();
         const streaks = computeStreaks();
+        const dailyIds = getActiveDailyGoalIds();
+        const dailyTotal = dailyIds.length;
 
         const getAvgPct = (daysCount) => {
+          if (!dailyTotal) return { pct: 0, perfect: 0 };
           let totalDone = 0;
           let perfect = 0;
           for (let i = 0; i < daysCount; i++) {
             const k = addDays(today, -i);
             const c = countDailyDone(k);
             totalDone += c;
-            if (c === DAILY_GOAL_IDS.length) perfect++;
+            if (c === dailyTotal) perfect++;
           }
           return {
-            pct: Math.round((totalDone / (daysCount * DAILY_GOAL_IDS.length)) * 100),
+            pct: Math.round((totalDone / (daysCount * dailyTotal)) * 100),
             perfect
           };
         };
@@ -1912,32 +2755,37 @@
         document.getElementById("metric-streak").textContent = `${streaks.current} ${streaks.current === 1 ? "day" : "days"}`;
         document.getElementById("metric-best").textContent = `Best: ${streaks.best} ${streaks.best === 1 ? "day" : "days"}`;
         document.getElementById("metric-7d").textContent = `${avg7.pct}%`;
+        document.getElementById("metric-7d-sub").textContent = `Daily habits (${dailyTotal}/day)`;
         document.getElementById("metric-weights-wk").textContent = `${wkWeights} / ${wTarget}`;
         document.getElementById("metric-weights-streak").textContent = `${streaks.wStreak} wk streak`;
+        document.getElementById("metric-weights-card").style.display = hasActiveWeightsGoal() ? "block" : "none";
         document.getElementById("metric-30d").textContent = `${avg30.pct}%`;
         document.getElementById("metric-perfect-days").textContent = `${avg30.perfect} perfect ${avg30.perfect === 1 ? "day" : "days"}`;
 
-        // Range toggle state
-        document.getElementById("range-7-btn").classList.toggle("active", matrixRange === 7);
-        document.getElementById("range-30-btn").classList.toggle("active", matrixRange === 30);
+        const r7 = document.getElementById("range-7-btn");
+        const r30 = document.getElementById("range-30-btn");
+        r7.classList.toggle("active", matrixRange === 7);
+        r30.classList.toggle("active", matrixRange === 30);
+        r7.setAttribute("aria-selected", String(matrixRange === 7));
+        r30.setAttribute("aria-selected", String(matrixRange === 30));
         document.getElementById("matrix-title").textContent = `${matrixRange}-Day Habit Matrix`;
 
-        // Build ordered keys oldest -> newest ending today
         const keys = [];
-        for (let i = matrixRange - 1; i >= 0; i--) {
-          keys.push(addDays(today, -i));
-        }
+        for (let i = matrixRange - 1; i >= 0; i--) keys.push(addDays(today, -i));
+        if (!keys.includes(selectedBarDate)) selectedBarDate = today;
 
         // Bar chart
         const barChart = document.getElementById("bar-chart");
         barChart.innerHTML = "";
         keys.forEach((k, idx) => {
           const c = countDailyDone(k);
-          const pct = Math.round((c / DAILY_GOAL_IDS.length) * 100);
-          const col = document.createElement("div");
+          const pct = dailyTotal ? Math.round((c / dailyTotal) * 100) : 0;
+          const col = document.createElement("button");
+          col.type = "button";
           col.className = "bar-col";
-          const barH = c === 0 ? 4 : Math.max(8, Math.round(pct * 0.62));
-          const cls = c === 0 ? "empty" : (c === DAILY_GOAL_IDS.length ? "perfect" : "");
+          col.dataset.barDate = k;
+          const barH = c === 0 ? 4 : Math.max(8, Math.round(pct * 0.7));
+          const cls = c === 0 ? "empty" : (c === dailyTotal && dailyTotal > 0 ? "perfect" : "");
           const d = parseDateKey(k);
           let lbl = "";
           if (matrixRange === 7) {
@@ -1945,12 +2793,13 @@
           } else if (idx === 0 || idx === 14 || idx === keys.length - 1) {
             lbl = `${d.getMonth() + 1}/${d.getDate()}`;
           }
-          col.title = `${k}: ${c}/${DAILY_GOAL_IDS.length} (${pct}%)`;
+          col.setAttribute("aria-label", `${k}: ${c} of ${dailyTotal} habits (${pct}%)`);
           col.innerHTML = `<div class="bar-fill ${cls}" style="height:${barH}px"></div><span class="bar-lbl">${lbl}</span>`;
           barChart.appendChild(col);
         });
+        renderBarDetail(selectedBarDate);
 
-        // Heatmap Matrix
+        // Habit Matrix
         const matrixEl = document.getElementById("matrix-container");
         matrixEl.innerHTML = "";
 
@@ -1967,7 +2816,7 @@
         hdr.innerHTML = `<div class="matrix-goal"></div><div class="matrix-cells days-${matrixRange}">${dayLbls}</div><div class="matrix-pct"></div>`;
         matrixEl.appendChild(hdr);
 
-        GOALS.forEach(g => {
+        getActiveGoals().forEach(g => {
           const row = document.createElement("div");
           row.className = "matrix-row";
           let hits = 0;
@@ -1980,12 +2829,9 @@
             const cell = document.createElement("button");
             cell.type = "button";
             cell.className = `matrix-cell kind-${g.kind}${done ? " done" : ""}${k === today ? " today" : ""}`;
+            cell.dataset.jumpDate = k;
             cell.title = `${g.shortLabel} on ${k}: ${done ? "Done" : "Not done"}`;
-            cell.setAttribute("aria-label", `Jump to ${k} for ${g.label}`);
-            cell.addEventListener("click", () => {
-              selectedDate = k;
-              switchView("today");
-            });
+            cell.setAttribute("aria-label", `Open ${k} for ${g.label}`);
             cells.appendChild(cell);
           });
 
@@ -2006,12 +2852,13 @@
           matrixEl.appendChild(row);
         });
 
-        // On 30-day view, scroll right so the most recent days are in view
         if (matrixRange === 30) {
           requestAnimationFrame(() => { matrixEl.scrollLeft = matrixEl.scrollWidth; });
         } else {
           matrixEl.scrollLeft = 0;
         }
+
+        updateBackupLabels();
       }
 
       function renderAll() {
@@ -2033,14 +2880,80 @@
         window.scrollTo(0, 0);
       }
 
-      // Settings & Backup modal
-      function openSettings() {
-        document.getElementById("theme-select").value = state.settings.theme;
+      /* =====================================================================
+         8. SETTINGS, HABIT MANAGER & BACKUP MODAL
+         ===================================================================== */
+      function updateBackupLabels() {
+        const statusEl = document.getElementById("backup-status");
+        const noteEl = document.getElementById("progress-backup-note");
+        if (state.settings.lastBackupAt) {
+          const dt = new Date(state.settings.lastBackupAt);
+          const formatted = isNaN(dt.getTime())
+            ? state.settings.lastBackupAt
+            : dt.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+          statusEl.textContent = `Last backed up: ${formatted}`;
+          noteEl.textContent = `Saved locally on this device. Last backup exported on ${formatted}.`;
+        } else {
+          statusEl.textContent = "No backup exported yet. Export a JSON copy periodically to safeguard your history.";
+          noteEl.textContent = "Your check-offs are saved only on this device/browser. Export a JSON backup anytime to move devices or keep a copy.";
+        }
+      }
+
+      function setModalTab(tabName) {
+        document.querySelectorAll(".modal-tabs [data-tab]").forEach(btn => {
+          const active = btn.dataset.tab === tabName;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+        document.querySelectorAll(".modal-pane").forEach(pane => {
+          pane.classList.toggle("active", pane.id === `pane-${tabName}`);
+        });
+        if (tabName === "habits") renderHabitManager();
+        if (tabName === "data") updateBackupLabels();
+      }
+
+      function renderThemeSegmented(val) {
+        document.querySelectorAll("#theme-segmented [data-theme-val]").forEach(btn => {
+          const active = btn.dataset.themeVal === val;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", String(active));
+        });
+      }
+
+      function renderHabitManager() {
+        const list = document.getElementById("habit-manage-list");
+        list.innerHTML = "";
+        state.goals.forEach((g, idx) => {
+          const groupLabel = (GROUPS.find(gr => gr.id === g.group) || {}).label || g.group;
+          const row = document.createElement("div");
+          row.className = `habit-manage-row${g.active === false ? " archived" : ""}`;
+          row.innerHTML = `
+            <span class="goal-icon ${g.iconClass}" style="width:28px;height:28px;border-radius:8px;" aria-hidden="true">${ICONS[g.icon] || ICONS.spark}</span>
+            <div class="habit-manage-info">
+              <div class="habit-manage-name">${g.label}</div>
+              <div class="habit-manage-meta">${groupLabel}${g.active === false ? " · Paused" : ""}</div>
+            </div>
+            <div class="habit-manage-actions">
+              <button type="button" class="tiny-icon-btn" data-hm-action="up" data-hm-idx="${idx}" ${idx === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+              <button type="button" class="tiny-icon-btn" data-hm-action="down" data-hm-idx="${idx}" ${idx === state.goals.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+              <button type="button" class="tiny-icon-btn" data-hm-action="toggle" data-hm-idx="${idx}" aria-label="${g.active === false ? "Resume" : "Pause"} habit">${g.active === false ? "▶" : "❚❚"}</button>
+              ${g.custom ? `<button type="button" class="tiny-icon-btn danger" data-hm-action="delete" data-hm-idx="${idx}" aria-label="Delete habit">×</button>` : ""}
+            </div>
+          `;
+          list.appendChild(row);
+        });
+      }
+
+      function openSettings(initialTab) {
+        lastFocusBeforeModal = document.activeElement;
+        renderThemeSegmented(state.settings.theme);
         document.getElementById("water-goal-input").value = state.settings.waterGoal;
         document.getElementById("water-step-input").value = state.settings.waterStep;
         document.getElementById("water-unit-select").value = state.settings.waterUnit;
         document.getElementById("weights-goal-input").value = state.settings.weeklyWeightsGoal;
+        setModalTab(initialTab || "prefs");
         document.getElementById("settings-modal").classList.add("open");
+        document.getElementById("close-settings-btn").focus();
       }
 
       function closeSettings() {
@@ -2048,10 +2961,20 @@
         resetArmed = false;
         clearTimeout(resetTimer);
         document.getElementById("reset-all-btn").textContent = "Clear All Saved Progress";
+        if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+          lastFocusBeforeModal.focus();
+        }
+      }
+
+      function markBackupExported() {
+        state.settings.lastBackupAt = new Date().toISOString();
+        saveState();
+        updateBackupLabels();
       }
 
       function exportDownload() {
         try {
+          markBackupExported();
           const payload = JSON.stringify(state, null, 2);
           const blob = new Blob([payload], { type: "application/json" });
           const url = URL.createObjectURL(blob);
@@ -2069,6 +2992,7 @@
       }
 
       function exportCopy() {
+        markBackupExported();
         const payload = JSON.stringify(state, null, 2);
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(payload).then(() => {
@@ -2095,11 +3019,12 @@
       function restoreFromText(text) {
         try {
           const parsed = JSON.parse(text);
-          if (!parsed || typeof parsed !== "object" || (!parsed.days && !parsed.settings)) {
+          if (!parsed || typeof parsed !== "object" || (!parsed.days && !parsed.settings && !parsed.goals)) {
             showToast("Invalid backup format");
             return;
           }
           state = sanitizeState(parsed);
+          goalsDomBuilt = false;
           saveState();
           applyTheme();
           renderAll();
@@ -2111,23 +3036,160 @@
         }
       }
 
-      // Wire events
+      /* =====================================================================
+         8B. WELLNESS FACTS POPUP
+         ===================================================================== */
+      function getFilteredFacts() {
+        if (activeFactFilter === "all") return HABIT_FACTS;
+        const matched = HABIT_FACTS.filter(f => f.habitId === activeFactFilter);
+        return matched.length > 0 ? matched : HABIT_FACTS;
+      }
+
+      function renderFactModal() {
+        const list = getFilteredFacts();
+        if (activeFactIndex >= list.length || activeFactIndex < 0) activeFactIndex = 0;
+        const item = list[activeFactIndex];
+
+        document.getElementById("fact-badge").textContent = activeFactFilter === "all" ? "Daily Wellness Fact" : "Habit Benefit";
+        document.getElementById("fact-counter").textContent = `${activeFactIndex + 1} / ${list.length}`;
+        document.getElementById("fact-habit-title").innerHTML = `
+          <span class="goal-icon ${item.iconClass}" style="width:30px;height:30px;border-radius:9px;" aria-hidden="true">${ICONS[item.icon] || ICONS.spark}</span>
+          <span>${item.title}</span>
+        `;
+        document.getElementById("fact-body").textContent = item.text;
+        document.getElementById("show-daily-fact-checkbox").checked = state.settings.showDailyFact !== false;
+
+        const chipsEl = document.getElementById("fact-chips");
+        const chipOptions = [
+          { id: "all", label: "All Habits" },
+          { id: "fiber", label: "Fiber" },
+          { id: "walk", label: "Walking" },
+          { id: "weights", label: "Weights" },
+          { id: "creatine", label: "Creatine" },
+          { id: "magnesium", label: "Magnesium" },
+          { id: "macros", label: "Macros" },
+          { id: "water", label: "Water" },
+          { id: "wash_face_am", label: "Morning Face" },
+          { id: "brush_floss", label: "Brush & Floss" },
+          { id: "face_routine_pm", label: "Night Routine" }
+        ];
+        chipsEl.innerHTML = chipOptions.map(c => `
+          <button type="button" class="fact-chip${activeFactFilter === c.id ? " active" : ""}" data-fact-filter="${c.id}">${c.label}</button>
+        `).join("");
+      }
+
+      function openFactsModal(startRandom) {
+        lastFocusBeforeModal = document.activeElement;
+        activeFactFilter = "all";
+        if (startRandom) {
+          // Pick a deterministic-but-fresh fact for today, or random on manual open
+          const dayNum = Math.floor(Date.now() / 86400000);
+          activeFactIndex = dayNum % HABIT_FACTS.length;
+        }
+        renderFactModal();
+        document.getElementById("facts-modal").classList.add("open");
+        document.getElementById("done-fact-btn").focus();
+      }
+
+      function closeFactsModal() {
+        document.getElementById("facts-modal").classList.remove("open");
+        if (lastFocusBeforeModal && typeof lastFocusBeforeModal.focus === "function") {
+          lastFocusBeforeModal.focus();
+        }
+      }
+
+      function maybeShowDailyFact() {
+        const today = getTodayKey();
+        if (state.settings.showDailyFact !== false && state.settings.lastFactDate !== today) {
+          state.settings.lastFactDate = today;
+          saveState();
+          setTimeout(() => openFactsModal(true), 250);
+        }
+      }
+
+      /* =====================================================================
+         9. EVENT LISTENERS & DELEGATION
+         ===================================================================== */
+      // Event delegation for Goals list & Group collapse
+      document.getElementById("goals-container").addEventListener("click", e => {
+        const groupBtn = e.target.closest("[data-toggle-group]");
+        if (groupBtn) {
+          const gid = groupBtn.dataset.toggleGroup;
+          collapsedGroups[gid] = !collapsedGroups[gid];
+          const section = groupBtn.closest(".group");
+          if (section) section.classList.toggle("collapsed", collapsedGroups[gid]);
+          groupBtn.setAttribute("aria-expanded", String(!collapsedGroups[gid]));
+          return;
+        }
+
+        const waterBtn = e.target.closest("button[data-wdelta]");
+        if (waterBtn) {
+          adjustWater(selectedDate, Number(waterBtn.dataset.wdelta));
+          return;
+        }
+
+        const goalBtn = e.target.closest("[data-toggle-goal]");
+        if (goalBtn) {
+          toggleGoal(selectedDate, goalBtn.dataset.toggleGoal);
+        }
+      });
+
+      // Date navigation
       document.getElementById("prev-day-btn").addEventListener("click", () => {
         selectedDate = addDays(selectedDate, -1);
         renderToday();
       });
       document.getElementById("next-day-btn").addEventListener("click", () => {
-        selectedDate = addDays(selectedDate, 1);
-        renderToday();
+        const next = addDays(selectedDate, 1);
+        if (next <= getTodayKey()) {
+          selectedDate = next;
+          renderToday();
+        }
       });
       document.getElementById("jump-today-btn").addEventListener("click", () => {
         selectedDate = getTodayKey();
         renderToday();
       });
+      document.getElementById("date-picker-input").addEventListener("change", e => {
+        const val = e.target.value;
+        if (/^\d{4}-\d{2}-\d{2}$/.test(val) && val <= getTodayKey()) {
+          selectedDate = val;
+          renderToday();
+        }
+      });
 
+      // Swipe left/right on Today view to move between days
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const viewTodayEl = document.getElementById("view-today");
+      viewTodayEl.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      viewTodayEl.addEventListener("touchend", e => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+          if (dx > 0) {
+            selectedDate = addDays(selectedDate, -1);
+            renderToday();
+          } else {
+            const next = addDays(selectedDate, 1);
+            if (next <= getTodayKey()) {
+              selectedDate = next;
+              renderToday();
+            }
+          }
+        }
+      }, { passive: true });
+
+      // Bottom navigation
       document.getElementById("nav-today").addEventListener("click", () => switchView("today"));
       document.getElementById("nav-progress").addEventListener("click", () => switchView("progress"));
 
+      // Progress view delegation
       document.getElementById("range-7-btn").addEventListener("click", () => {
         matrixRange = 7;
         renderProgress();
@@ -2136,31 +3198,165 @@
         matrixRange = 30;
         renderProgress();
       });
+      document.getElementById("bar-chart").addEventListener("click", e => {
+        const col = e.target.closest(".bar-col");
+        if (col && col.dataset.barDate) renderBarDetail(col.dataset.barDate);
+      });
+      document.getElementById("bar-detail-open").addEventListener("click", e => {
+        const k = e.currentTarget.dataset.openDate;
+        if (k) {
+          selectedDate = k;
+          switchView("today");
+        }
+      });
+      document.getElementById("matrix-container").addEventListener("click", e => {
+        const cell = e.target.closest(".matrix-cell[data-jump-date]");
+        if (cell) {
+          selectedDate = cell.dataset.jumpDate;
+          switchView("today");
+        }
+      });
 
-      document.getElementById("open-settings-btn").addEventListener("click", openSettings);
+      // Wellness Facts modal controls
+      document.getElementById("open-facts-btn").addEventListener("click", () => openFactsModal(true));
+      document.getElementById("close-facts-btn").addEventListener("click", closeFactsModal);
+      document.getElementById("done-fact-btn").addEventListener("click", closeFactsModal);
+      document.getElementById("facts-modal").addEventListener("click", e => {
+        if (e.target === e.currentTarget) closeFactsModal();
+      });
+      document.getElementById("next-fact-btn").addEventListener("click", () => {
+        const list = getFilteredFacts();
+        activeFactIndex = (activeFactIndex + 1) % list.length;
+        renderFactModal();
+      });
+      document.getElementById("fact-chips").addEventListener("click", e => {
+        const chip = e.target.closest("[data-fact-filter]");
+        if (!chip) return;
+        activeFactFilter = chip.dataset.factFilter;
+        activeFactIndex = 0;
+        renderFactModal();
+      });
+      document.getElementById("show-daily-fact-checkbox").addEventListener("change", e => {
+        state.settings.showDailyFact = Boolean(e.target.checked);
+        saveState();
+      });
+
+      // Settings modal controls
+      document.getElementById("open-settings-btn").addEventListener("click", () => openSettings("prefs"));
       document.getElementById("close-settings-btn").addEventListener("click", closeSettings);
       document.getElementById("settings-modal").addEventListener("click", e => {
         if (e.target === e.currentTarget) closeSettings();
       });
-
-      document.getElementById("save-settings-btn").addEventListener("click", () => {
-        const wg = Math.max(1, Math.min(500, Math.round(Number(document.getElementById("water-goal-input").value) || 64)));
-        const ws = Math.max(1, Math.min(100, Math.round(Number(document.getElementById("water-step-input").value) || 8)));
-        const wu = document.getElementById("water-unit-select").value;
-        const ww = Math.max(1, Math.min(7, Math.round(Number(document.getElementById("weights-goal-input").value) || 3)));
-        const th = document.getElementById("theme-select").value;
-        state.settings = { waterGoal: wg, waterStep: ws, waterUnit: wu, weeklyWeightsGoal: ww, theme: th };
-        saveState();
-        applyTheme();
-        renderAll();
-        closeSettings();
-        showToast("Settings saved");
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape") {
+          if (document.getElementById("facts-modal").classList.contains("open")) closeFactsModal();
+          if (document.getElementById("settings-modal").classList.contains("open")) closeSettings();
+        }
       });
 
+      document.querySelector(".modal-tabs").addEventListener("click", e => {
+        const tab = e.target.closest("[data-tab]");
+        if (tab) setModalTab(tab.dataset.tab);
+      });
+
+      // Live theme preview via segmented control
+      document.getElementById("theme-segmented").addEventListener("click", e => {
+        const btn = e.target.closest("[data-theme-val]");
+        if (!btn) return;
+        state.settings.theme = btn.dataset.themeVal;
+        renderThemeSegmented(state.settings.theme);
+        applyTheme();
+        saveState();
+      });
+
+      // Smart defaults when switching water unit
+      document.getElementById("water-unit-select").addEventListener("change", e => {
+        const preset = UNIT_PRESETS[e.target.value];
+        if (preset) {
+          document.getElementById("water-goal-input").value = preset.goal;
+          document.getElementById("water-step-input").value = preset.step;
+        }
+      });
+
+      document.getElementById("save-settings-btn").addEventListener("click", () => {
+        const wu = document.getElementById("water-unit-select").value;
+        const preset = UNIT_PRESETS[wu] || UNIT_PRESETS.oz;
+        const wg = Math.max(1, Math.min(10000, Math.round(Number(document.getElementById("water-goal-input").value) || preset.goal)));
+        const ws = Math.max(1, Math.min(2000, Math.round(Number(document.getElementById("water-step-input").value) || preset.step)));
+        const ww = Math.max(1, Math.min(7, Math.round(Number(document.getElementById("weights-goal-input").value) || 3)));
+        state.settings.waterGoal = wg;
+        state.settings.waterStep = ws;
+        state.settings.waterUnit = wu;
+        state.settings.weeklyWeightsGoal = ww;
+        saveState();
+        renderAll();
+        closeSettings();
+        showToast("Preferences saved");
+      });
+
+      // Habit manager actions
+      document.getElementById("habit-manage-list").addEventListener("click", e => {
+        const btn = e.target.closest("[data-hm-action]");
+        if (!btn) return;
+        const action = btn.dataset.hmAction;
+        const idx = Number(btn.dataset.hmIdx);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= state.goals.length) return;
+
+        if (action === "up" && idx > 0) {
+          [state.goals[idx - 1], state.goals[idx]] = [state.goals[idx], state.goals[idx - 1]];
+        } else if (action === "down" && idx < state.goals.length - 1) {
+          [state.goals[idx + 1], state.goals[idx]] = [state.goals[idx], state.goals[idx + 1]];
+        } else if (action === "toggle") {
+          state.goals[idx].active = state.goals[idx].active === false;
+        } else if (action === "delete" && state.goals[idx].custom) {
+          state.goals.splice(idx, 1);
+        }
+
+        goalsDomBuilt = false;
+        saveState();
+        renderHabitManager();
+        renderAll();
+      });
+
+      document.getElementById("add-habit-btn").addEventListener("click", () => {
+        const nameInput = document.getElementById("new-habit-name");
+        const label = nameInput.value.trim();
+        if (!label) {
+          showToast("Enter a habit name first");
+          nameInput.focus();
+          return;
+        }
+        const group = document.getElementById("new-habit-group").value;
+        const icon = document.getElementById("new-habit-icon").value;
+        const groupDef = GROUPS.find(gr => gr.id === group) || GROUPS[0];
+        const id = "custom_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+
+        state.goals.push({
+          id,
+          label,
+          shortLabel: label.slice(0, 16),
+          group,
+          icon,
+          iconClass: groupDef.iconClass,
+          kind: "daily",
+          sub: "",
+          active: true,
+          custom: true
+        });
+
+        nameInput.value = "";
+        goalsDomBuilt = false;
+        saveState();
+        renderHabitManager();
+        renderAll();
+        showToast(`Added "${label}"`);
+      });
+
+      // Backup & Reset
       document.getElementById("quick-export-btn").addEventListener("click", exportDownload);
       document.getElementById("quick-import-btn").addEventListener("click", () => {
-        openSettings();
-        setTimeout(() => document.getElementById("import-textarea").focus(), 150);
+        openSettings("data");
+        setTimeout(() => document.getElementById("import-textarea").focus(), 120);
       });
       document.getElementById("export-download-btn").addEventListener("click", exportDownload);
       document.getElementById("export-copy-btn").addEventListener("click", exportCopy);
@@ -2198,6 +3394,7 @@
           return;
         }
         state = defaultState();
+        goalsDomBuilt = false;
         saveState();
         applyTheme();
         renderAll();
@@ -2209,7 +3406,6 @@
         document.getElementById("topbar").classList.toggle("scrolled", window.scrollY > 8);
       }, { passive: true });
 
-      // Midnight rollover check when returning to app
       document.addEventListener("visibilitychange", () => {
         if (!document.hidden) {
           const nowToday = getTodayKey();
@@ -2223,6 +3419,7 @@
 
       applyTheme();
       renderToday();
+      maybeShowDailyFact();
     })();
   </script>
 </body>
